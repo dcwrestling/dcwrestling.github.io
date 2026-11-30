@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261130070825"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261130093950"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -854,12 +854,17 @@ html.draft .schead > h1 { justify-self: center; font-size: clamp(20px, 6.5vw, 29
 .svp-t b { display: block; font-size: 16px; line-height: 1.25; } .svp-t span { color: var(--muted); font-size: 14px; }
 .svp-b { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .svp-b .btn { text-decoration: none !important; margin: 0; text-align: center; padding: 11px; font-size: 15px; }
 .sv-top { margin: 4px 0 12px; padding: 14px 14px 12px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--panel); }
-.sv-k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.sv-1 { display: flex; gap: 10px; align-items: flex-start; font-size: 18px; font-weight: 700; line-height: 1.3; } .sv-1 .sv-n { margin-top: -1px; }
-.sv-r { margin-top: 10px; font-size: 14.5px; line-height: 2; color: var(--muted); } .sv-r b { color: var(--fg); white-space: nowrap; font-weight: 700; } .sv-r i { font-style: normal; color: var(--accent); margin: 0 6px; font-weight: 800; }
-.sv-rn { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--accent); color: #140c06; font-size: 11.5px; font-weight: 800; margin-right: 5px; vertical-align: 1px; }
-.sv-icon { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; color: var(--muted); font-size: 14px; } .sv-icon img { width: 44px; height: 44px; border-radius: 10px; background: #0d0c0b; } .sv-icon b { color: var(--fg); }
-.sv-pics > summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 15px; list-style: none; padding: 8px 0; } .sv-pics > summary::-webkit-details-marker { display: none; } .sv-pics > summary::after { content: ' \25BE'; font-size: 11px; } .sv-pics[open] > summary::after { content: ' \25B4'; }
+.sv-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.sv-k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.sv-cnt { font-size: 12px; font-weight: 800; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.sv-list { list-style: none; margin: 0; padding: 0; }
+.sv-list li { position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: 10px; }
+.sv-list li + li::before { content: ''; position: absolute; left: 21px; top: -9px; height: 16px; width: 2px; background: var(--line); }
+.sv-list .sv-n { position: relative; z-index: 1; width: 26px; height: 26px; font-size: 14px; }
+.sv-tx { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; } .sv-tx b { font-size: 16px; white-space: nowrap; } .sv-tx small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-icon { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height: 1.3; } .sv-icon img { width: 40px; height: 40px; border-radius: 9px; background: #0d0c0b; flex: none; } .sv-icon b { color: var(--fg); }
+.sv-pics > summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 15px; list-style: none; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-align: center; } .sv-pics > summary::-webkit-details-marker { display: none; } .sv-pics > summary::after { content: ' \25BE'; font-size: 11px; } .sv-pics[open] > summary::after { content: ' \25B4'; }
+.sv-ft { margin-top: 18px; display: grid; gap: 8px; font-size: 13px; color: var(--muted); } .sv-ft p { margin: 0; } .sv-ft a { color: var(--muted); text-decoration: none; font-weight: 600; } .sv-ft .lnk { text-decoration: none !important; font-weight: 600; }
 .ia-top { display: flex; align-items: center; gap: 14px; margin: 4px 0 10px; } .ia-top img { width: 60px; height: 60px; border-radius: 14px; background: #0d0c0b; } .ia-top b { display: block; font-size: 18px; } .ia-top span { color: var(--muted); font-size: 14px; }
 .ia-step { display: flex; gap: 12px; margin: 16px 0; } .ia-step b { font-size: 16px; } .ia-step p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.45; } .ia-step p b { color: var(--fg); font-size: inherit; }
 .ia-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #140c06; font-weight: 800; display: grid; place-items: center; }
@@ -4080,7 +4085,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       '<li>Tap the <b>&#8942;</b> menu at the top right.</li>' +
       '<li>Tap <b>Add to Home screen</b> (or <b>Install</b>), name it, and tap <b>Add</b>.</li></ol></div>';
     var pc = '<div class="card"><h3>Computer</h3><p class="k2" style="margin:0">Bookmark this page in your browser (Ctrl+D, or &#8984;D on a Mac).</p></div>';
-    var hide = saveHidden ? '<p class="foot">The save reminder on Home is hidden on this device. <button type="button" class="lnk" id="saveshow" style="background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline">Show it again</button></p>' : '<p class="foot">Already saved it? <button type="button" class="lnk" id="savehide" style="background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline">Hide the save reminder on this device</button></p>';
+    var hide = saveHidden ? '<p class="foot">Save reminder hidden on this device. <button type="button" class="lnk" id="saveshow" style="background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer">Show it again</button></p>' : '<p class="foot">Already saved it? <button type="button" class="lnk" id="savehide" style="background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer">Hide the reminder on Home</button></p>';
     var back = '<a class="back" href="#save">&#8249; Back</a>';
     /* (Neil, 2026-11-26: "everyone is having a different result when trying to follow the instructions ... too cumbersome"): on an
        iPhone in Safari, show only this phone's path, one tap per line, each with a drawing of exactly what it looks like, and an orange
@@ -4127,13 +4132,15 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       /* Neil, 2026-11-26: "just do the start here and then move the instructions to the top of the screen so the pop-up doesn't block
          it": one short card at the top (Safari's menus open over the middle and bottom), the first step big, the rest on one line;
          the drawings fold away. */
-      var rest = newer ? ['Share', 'View More', 'Add to Home Screen', 'Add'] : ['Add to Home Screen', 'Add'];
-      return '<div class="sv-top"><div class="sv-k">Save to your home screen · ' + stepsN.length + ' taps</div>' +
-        '<div class="sv-1"><span class="sv-n">1</span>Tap the button the orange arrow points to' + (newer ? ', at the left of the address bar' : ', Share in the bottom bar') + '.</div>' +
-        '<div class="sv-r">Then tap ' + rest.map(function (r, i) { return '<b><span class="sv-rn">' + (i + 2) + '</span>' + r + '</b>'; }).join('<i>&#8250;</i>') + '</div></div>' +
-        '<div class="sv-icon"><img src="img/apple-touch-icon.png" alt=""><span>Your icon: <b>DC Wrestling</b>, opens like an app.</span></div>' +
+      /* Neil, 2026-11-30: "revise the format and look of this page ... it's kind of sloppy looking": the taps as one aligned list
+         (label + short where-to-find-it), every step looks the same (the page can't follow what's tapped in Safari, Neil 2026-11-30), the icon inside the card, pictures as a button, a quiet footer. */
+      var taps = newer ? [['Menu button', 'Left of the address bar, at the arrow'], ['Share', 'Near the top of the menu'], ['View More', 'Right end of the row of icons'], ['Add to Home Screen', 'In the list'], ['Add', 'Top right']]
+        : [['Share', 'Middle of the bottom bar, at the arrow'], ['Add to Home Screen', 'Scroll down to find it'], ['Add', 'Top right']];
+      return '<div class="sv-top"><div class="sv-hd"><span class="sv-k">Save to your home screen</span><span class="sv-cnt">' + taps.length + ' taps</span></div>' +
+        '<ol class="sv-list">' + taps.map(function (x, i) { return '<li><span class="sv-n">' + (i + 1) + '</span><span class="sv-tx"><b>' + x[0] + '</b><small>' + x[1] + '</small></span></li>'; }).join('') + '</ol>' +
+        '<div class="sv-icon"><img src="img/apple-touch-icon.png" alt=""><span><b>DC Wrestling</b> lands on your home screen and opens like an app.</span></div></div>' +
         '<details class="sv-pics"><summary>Show me pictures of each tap</summary><ol class="sv-steps">' + stepsN.map(function (x, i) { return '<li><div class="sv-n">' + (i + 1) + '</div><div class="sv-b"><div class="sv-t">' + x[0] + '</div>' + x[1] + '</div></li>'; }).join('') + '</ol></details>' +
-        '<p class="foot" style="margin-top:14px"><a href="#home">&#8249; Back to Home</a></p>' + hide;
+        '<div class="sv-ft"><a href="#home">&#8249; Back to Home</a>' + hide.replace(/^<p class="foot">/, '<p>') + '</div>';
     }
     var pages = { 'iphone': iphone, 'android': droid, 'computer': pc };
     if (sub && pages[sub]) return back + '<h1>Save to your phone</h1>' + pages[sub] + hide;
