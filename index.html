@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261204182550"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261204182628"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1645,6 +1645,8 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   function WR() { return D.wrestlers.filter(function (x) { return x.gender === G && (LV === 'all' || x.matches.some(function (m) { return (m.level || 'V') === LV; }) || (!x.matches.length && x.level === LV)); }); }
   function wrBySlug(s) { s = SLUGMOVE[s] || s; for (var i = 0; i < D.wrestlers.length; i++) if (D.wrestlers[i].slug === s) return D.wrestlers[i]; return null; }
   function sHash(x) { return 'wr-' + x.slug; }
+  /* A Davie wrestler's name on a bout card opens his season page, the screen like his opponent's (Neil, 2026-12-04: "Clicking Jaden does not take me to the same screen as his opponent"); his event page if he has no season page. */
+  function davHref(t, x) { var w = (WR() || []).filter(function (s) { return slug(s.name) === slug(x.name); })[0]; return '#' + (w ? sHash(w) : wHash(t, x)); }
   function recTxt(st) { return st.w + '–' + st.l; }
   function bonus(st) { return st.w ? Math.round(100 * (st.F + st.TF + st.MD) / st.w) + '%' : '–'; }
   function gTours() { return D.tournaments.filter(function (t) { return (t.gender || 'boys') === G; }); }
@@ -2570,7 +2572,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
        either wrestler by clicking on their name"). Same as the Bout list cards. */
     var nmA = function (html, label, href) { return href && label ? html.replace('>' + esc(label) + '</span>', '><a class="nlk" href="' + esc(href) + '">' + esc(label) + '</a></span>') : html; };
     return B.map(function (o) {
-      var oh = oppPageFor(t, o.b), c = nmA(boutCard(t, x, o.b), x.name, '#' + wHash(t, x));
+      var oh = oppPageFor(t, o.b), c = nmA(boutCard(t, x, o.b), x.name, davHref(t, x));
       if (o.b.opp && oh) c = nmA(c, o.b.opp, oh);
       var go = done(o.b) ? '#' + mHash(t, x, o.i) : oh || o.b.url || (t.flo || 'https://www.flowrestling.org') + '/brackets';
       return tapWrap(o.b.bye ? '' : go, c);
@@ -2812,7 +2814,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       FR.sort(function (p, q) { return (q.b.doneAt || '').localeCompare(p.b.doneAt || '') || nb(q.b.bout) - nb(p.b.bout); });
       var nmL = function (html, label, href) { return href ? html.replace('>' + esc(label) + '</span>', '><a class="nlk" href="' + esc(href) + '">' + esc(label) + '</a></span>') : html; };
       return (live ? '<h2>Finished bouts</h2>' : '') + '<p class="foot" style="margin:6px 2px 10px">' + (live ? 'Davie bouts already wrestled' : 'Every Davie bout') + (wcur ? ' at ' + esc(wcur.label) : '') + ', most recent first (' + FR.length + ').</p>' +
-        (FR.length ? '<div class="list">' + FR.map(function (r) { var c = boutCard(t, r.x, r.b); c = nmL(c, r.x.name, '#' + wHash(t, r.x)); if (r.b.opp) c = nmL(c, r.b.opp, oppPageFor(t, r.b)); return tapWrap(boutGo(t, r.x, r.b), c); }).join('') + '</div>'
+        (FR.length ? '<div class="list">' + FR.map(function (r) { var c = boutCard(t, r.x, r.b); c = nmL(c, r.x.name, davHref(t, r.x)); if (r.b.opp) c = nmL(c, r.b.opp, oppPageFor(t, r.b)); return tapWrap(boutGo(t, r.x, r.b), c); }).join('') + '</div>'
         : '<p class="note">No Davie bouts' + (msel ? ' on Mat ' + esc(msel) : '') + (wcur ? ' at ' + esc(wcur.label) : '') + '.</p>');
     };
     if (!every && fin) return h + davieHist(false);
@@ -2829,7 +2831,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       h += '<p class="foot" style="margin:6px 2px 10px">Each Davie wrestler\'s next bout, in the order they\'ll wrestle. Times are estimates from today\'s pace and firm up as each bout gets closer.</p>';
       /* the Davie name opens his page, the opponent's name his opponent page (2026-11-25, same rule as the Everyone list) */
       var nmLink = function (html, label, href) { return href ? html.replace('>' + esc(label) + '</span>', '><a class="nlk" href="' + esc(href) + '">' + esc(label) + '</a></span>') : html; };
-      h += rows.length ? '<div class="list">' + rows.map(function (r) { var c = boutCard(t, r.x, r.b); c = nmLink(c, r.x.name, '#' + wHash(t, r.x)); if (r.b.opp) c = nmLink(c, r.b.opp, oppPageFor(t, r.b)); return tapWrap(boutGo(t, r.x, r.b), c); }).join('') + '</div>' : '<p class="note">' + (msel ? 'No Davie bouts coming up on Mat ' + esc(msel) : !wait.length && done_.length ? (done_.length === 1 ? esc(done_[0].name.split(' ').slice(-1)[0]) + ' is' : 'Every Davie wrestler is') + ' done for the day' : 'No Davie bouts numbered yet') + (wcur ? ' at ' + esc(wcur.label) : '') + '.</p>';   /* not "numbered yet" once they're finished (screenshot 2026-11-25) */
+      h += rows.length ? '<div class="list">' + rows.map(function (r) { var c = boutCard(t, r.x, r.b); c = nmLink(c, r.x.name, davHref(t, r.x)); if (r.b.opp) c = nmLink(c, r.b.opp, oppPageFor(t, r.b)); return tapWrap(boutGo(t, r.x, r.b), c); }).join('') + '</div>' : '<p class="note">' + (msel ? 'No Davie bouts coming up on Mat ' + esc(msel) : !wait.length && done_.length ? (done_.length === 1 ? esc(done_[0].name.split(' ').slice(-1)[0]) + ' is' : 'Every Davie wrestler is') + ' done for the day' : 'No Davie bouts numbered yet') + (wcur ? ' at ' + esc(wcur.label) : '') + '.</p>';   /* not "numbered yet" once they're finished (screenshot 2026-11-25) */
       if (wait.length) h += '<h2>Waiting on the next opponent</h2><div class="list">' + wait.map(function (x) { return '<a class="wr cdw" href="#' + wHash(t, x) + '">' + wrestlerMatchCard(t, x) + '</a>'; }).join('') + '</div>';
       if (done_.length) h += '<h2>Done for the day</h2><div class="list">' + done_.map(function (x) { return '<a class="wr cdw" href="#' + wHash(t, x) + '">' + wrestlerMatchCard(t, x) + '</a>'; }).join('') + '</div>';
       return h + davieHist(true);
