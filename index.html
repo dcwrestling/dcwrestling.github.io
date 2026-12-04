@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261204182114"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261204182134"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -367,7 +367,7 @@ td.num, th.num { text-align: right; }
 .brsvg .brn { font: 400 12.5px var(--body); fill: var(--fg); } .brsvg .brn.w { font-weight: 700; } .brsvg .brn.l { fill: var(--muted); }
 .brsvg .brn.dv { fill: #ffb27f; } .brsvg .brn.me { fill: var(--accent); font-weight: 700; } .brsvg .brn.gh { fill: var(--wait); font-style: italic; }
 .brsvg .brt { font-size: 10.5px; fill: var(--muted); font-weight: 600; }
-a.nlk { color: inherit; text-decoration: underline; text-decoration-color: var(--ul); text-underline-offset: 3px; }
+a.opp-nl { text-decoration: none !important; } a.nlk { color: inherit; text-decoration: underline; text-decoration-color: var(--ul); text-underline-offset: 3px; }
 .brsvg a .brn.lk { text-decoration: underline; text-decoration-color: var(--ul); text-underline-offset: 3px; }
 .brsvg .brr { font: 600 10.5px var(--body); fill: var(--muted); } .brsvg .brr.me { fill: var(--accent); } .brsvg .brr.lv { fill: var(--live); }
 :root[data-theme="light"] .brsvg .brn.dv { fill: #b4500f; }
@@ -3644,6 +3644,12 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
      and Davie's own results (past bouts with Davie, and common opponents). */
   function oppHash(team, name) { return 'opp-' + slug(team) + '--' + slug(name); }
   function oppLink(team, name, cls) { return name ? '<a class="opp-a' + (cls ? ' ' + cls : '') + '" href="#' + oppHash(team, name) + '">' + esc(name) + '</a>' : esc(name); }
+  /* Each opponent in a wrestler's match list opens that wrestler's page when the app has his FloWrestling profile (Neil, 2026-12-04,
+     Bless Smith's page at Southern Slam: "Every one of these wrestlers used to be able to click on and see the record"). */
+  function oppRowName(name, team) {
+    var fp = floPerson(name, team), P = D.floPeople || {}, key = fp && !fp.missing ? Object.keys(P).filter(function (q) { return P[q] === fp; })[0] : '';
+    return key ? '<a class="nlk opp-nl" href="#' + oppHash(key.split('|')[1], key.split('|')[0]) + '">' + esc(name) + ' &#8250;</a>' : esc(name);
+  }
   function floPerson(name, team) {
     /* the same school appears under several names ("Glenn" / "Robert B. Glenn", "Morehead" / "John M. Morehead"; crawl 2026-11-25):
        a shared distinctive word in the team names counts, and a name found once in all profiles counts too */
@@ -3728,12 +3734,12 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       var FL = OPPF[part[2]];
       if (FL) { var keep = FL[1](I), K = I.RO.filter(function (x) { return keep.indexOf(x) >= 0; });
         return sub(esc(FL[0]) + ' · ' + K.length) + '<p class="mu-note" style="margin:0 2px 8px"><a href="' + base + '---matches">All ' + I.RO.length + ' matches this season &#8250;</a></p>' +
-          (K.length ? '<div class="opp-ev">' + K.map(function (x) { return '<div class="opp-r"><span class="wl ' + x.wl + '">' + x.wl + '</span><span class="opp-o">' + (x.opp ? esc(x.opp) : 'Forfeit') + (x.team ? ' <i>' + esc(x.team) + '</i>' : '') + '<br><i>' + esc(x.ev.name) + ' · ' + esc(x.ev.date ? new Date(x.ev.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</i></span><span class="opp-t">' + esc(x.type) + (x.score ? ' ' + esc(x.score) : '') + '</span><span class="opp-w">' + esc(x.wt) + '</span></div>'; }).join('') + '</div>' : '<p class="mu-note">None.</p>') + sources(); }
+          (K.length ? '<div class="opp-ev">' + K.map(function (x) { return '<div class="opp-r"><span class="wl ' + x.wl + '">' + x.wl + '</span><span class="opp-o">' + (x.opp ? oppRowName(x.opp, x.team) : 'Forfeit') + (x.team ? ' <i>' + esc(x.team) + '</i>' : '') + '<br><i>' + esc(x.ev.name) + ' · ' + esc(x.ev.date ? new Date(x.ev.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</i></span><span class="opp-t">' + esc(x.type) + (x.score ? ' ' + esc(x.score) : '') + '</span><span class="opp-w">' + esc(x.wt) + '</span></div>'; }).join('') + '</div>' : '<p class="mu-note">None.</p>') + sources(); }
       if (!I.EVS.length) return sub('This season') + '<p class="mu-note">' + (o.fp && o.fp.missing ? 'Not found on FloWrestling (' + esc(o.fp.missing) + ').' : 'Not read from FloWrestling yet.') + '</p>' + sources();
       return sub('This season · ' + I.RO.length + ' match' + (I.RO.length === 1 ? '' : 'es') + ' on Flo') +
         '<p class="mu-note" style="margin:0 2px 8px">' + (o.r ? 'RankWrestlers record ' + esc(o.r.rec.replace('-', '–')) + '. ' : '') + (I.HID ? I.HID + ' more match' + (I.HID > 1 ? 'es are' : ' is') + ' hidden on FloWrestling (subscribers only) and not listed here.' : 'Every match FloWrestling shows is listed.') + '</p>' + I.EVS.map(function (ev) {
         return '<div class="opp-ev"><div class="opp-evh"><b>' + esc(ev.name) + '</b><span>' + esc(ev.date ? new Date(ev.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '</span></div>' + (ev.hidden ? '<div class="opp-r opp-hid">' + ev.hidden + ' match' + (ev.hidden > 1 ? 'es' : '') + ' hidden on FloWrestling (subscribers only)</div>' : '') + ev.rows.map(function (x) {
-          return '<div class="opp-r"><span class="wl ' + x[0] + '">' + x[0] + '</span><span class="opp-o">' + (x[1] ? esc(x[1]) : 'Forfeit') + (x[2] ? ' <i>' + esc(x[2]) + '</i>' : '') + '</span><span class="opp-t">' + esc(x[3]) + (x[4] ? ' ' + esc(x[4]) : '') + '</span><span class="opp-w">' + esc(x[6]) + '</span></div>'; }).join('') + '</div>'; }).join('') + sources();
+          return '<div class="opp-r"><span class="wl ' + x[0] + '">' + x[0] + '</span><span class="opp-o">' + (x[1] ? oppRowName(x[1], x[2]) : 'Forfeit') + (x[2] ? ' <i>' + esc(x[2]) + '</i>' : '') + '</span><span class="opp-t">' + esc(x[3]) + (x[4] ? ' ' + esc(x[4]) : '') + '</span><span class="opp-w">' + esc(x[6]) + '</span></div>'; }).join('') + '</div>'; }).join('') + sources();
     }
     if (part[1] === 'davie') return sub('Against Davie') + (I.dav.length ? '<div class="list">' + I.dav.map(mrow).join('') + '</div>' : '<p class="mu-note" style="margin:0 2px">No matches against Davie this season.</p>');
     if (part[1] === 'common') {
