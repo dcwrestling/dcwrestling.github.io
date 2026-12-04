@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261204182416"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261204182458"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1048,6 +1048,12 @@ a.mx-src { font-size: 12px; color: var(--muted) !important; font-weight: 600; wh
 .wt-r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 12px; color: var(--fg); text-decoration: none; border-top: 1px solid var(--line); font-size: 14px; } .wt-r img { width: 18px; height: 18px; object-fit: contain; background: #fff; border-radius: 50%; padding: 1px; } .wt-r .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; } .wt-r .n i { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 4px; } .wt-r .r { font-size: 12.5px; color: var(--muted); white-space: nowrap; } .wt-r .r b { color: var(--fg); }
 .erk { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; white-space: nowrap; } .erk b { color: var(--accent); letter-spacing: .02em; }
 .row .m.eg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hnote { position: relative; height: 0; z-index: 40; } .hnote .hns { position: absolute; left: 0; right: 0; top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.hnh { display: flex; justify-content: flex-end; } .hnall, .hnmore { font: inherit; font-size: 13px; font-weight: 700; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.45); cursor: pointer; } .hnmore { align-self: center; font-weight: 500; }
+.hnr { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0,0,0,.5); color: var(--fg); cursor: pointer; }
+.hnw { flex: none; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-weight: 800; font-size: 13px; } .hnw.W { background: #1f4d2a; color: #7fdc8f; } .hnw.L { background: #4d1f1f; color: #f08a8a; }
+.hnt { flex: 1; min-width: 0; display: flex; flex-direction: column; } .hn1 { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hn2 { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hnx { flex: none; font: inherit; font-size: 22px; line-height: 1; color: var(--muted); background: none; border: 0; padding: 4px 6px; cursor: pointer; }
 .xgr { margin-left: 6px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .rr .cgr { flex: none; margin-left: 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .lu-th { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; max-width: 100%; } .lu-t thead th { letter-spacing: .05em; } .lu-t thead th:last-child { padding-right: 6px; } @media (max-width: 359px) { .lu-t thead .lu-tlogo { display: none; } }   /* school names fit on one line; the smallest phones drop the header logos */
@@ -1702,10 +1708,50 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     if (nx) return bar('#schedule-next', 'calck', 'Up Next', esc(nx.name) + ' · ' + esc(nx.label) + (nx.time ? ' · ' + esc(nx.time) : ''), false);   /* opens the Schedule at the next event, expanded */
     return bar('#schedule', 'cal', 'Season Schedule', 'No more events this season', false);
   }
+  /* Results notifications on Home while an event is live (Neil, 2026-12-04, Southern Slam: "put some type of a notification up on the
+     landing homepage for wins or losses that are happening during a live event ... that you could clear out or click to go to";
+     "Have them just look like rectangle notification screens that float over the buttons"; "This is great"). Davie's finished bouts
+     at the live event, newest first, three showing, floating over the squares (no change to Home's size). Tap one: the match.
+     ×: clears it on this phone (remembered by bout); Clear all: all of them. A new result shows again. Only during the live event. */
+  var NOTEX = false;
+  function noteClr() { try { return JSON.parse(localStorage.getItem('dcNoteClr') || '[]'); } catch (e) { return []; } }
+  function noteList() {
+    var lt = liveTour(); if (!lt) return [];
+    var C = noteClr(), R = [];
+    (lt.davie || []).forEach(function (x) { (x.bouts || []).forEach(function (b, i) {
+      if (b.wl !== 'W' && b.wl !== 'L') return;
+      var id = lt.id + '|' + slug(x.name) + '|' + (b.bout || 'i' + i);
+      if (C.indexOf(id) < 0) R.push({ t: lt, x: x, b: b, i: i, id: id });
+    }); });
+    return R.sort(function (p, q) { return String(q.b.doneAt || '').localeCompare(String(p.b.doneAt || '')); });
+  }
+  function homeNotes() {
+    var R = noteList(); if (!R.length) return '';
+    var how = function (r) { var m = String(r || '').match(/^(Fall|Tech fall|Major decision|Decision|Forfeit|Injury default|Disqualification|Sudden victory|Tiebreaker)/i); return m ? m[1].toLowerCase() : ''; };
+    var sc = function (r) { return (String(r || '').match(/\d+-\d+|\d+:\d\d/) || [''])[0]; };
+    var ago = function (s) { var m = s ? Math.round((Date.now() - new Date(s).getTime()) / 60000) : NaN; return isNaN(m) ? '' : m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
+    var S = NOTEX ? R : R.slice(0, 3);
+    return '<div class="hnote"><div class="hns"><div class="hnh"><button type="button" class="hnall">Clear all</button></div>' + S.map(function (o) {
+      var b = o.b, hw = how(b.result), s = sc(b.result), a = ago(b.doneAt);
+      return '<div class="hnr" data-go="#' + mHash(o.t, o.x, o.i) + '" data-id="' + esc(o.id) + '" role="link" tabindex="0"><span class="hnw ' + b.wl + '">' + b.wl + '</span><span class="hnt"><span class="hn1"><b>' + esc(o.x.name) + '</b> ' + (b.wl === 'W' ? 'won' : 'lost') + (hw ? ' by ' + esc(hw) : '') + (s ? ' ' + esc(s) : '') + '</span><span class="hn2">' + esc((b.weight || o.x.weight) + ' lb') + (b.opp ? ' · vs ' + esc(b.opp) + (b.oppTeam ? ', ' + esc(b.oppTeam) : '') : '') + (a ? ' · ' + a : '') + '</span></span><button type="button" class="hnx" aria-label="Clear">&times;</button></div>';
+    }).join('') + (R.length > S.length ? '<button type="button" class="hnmore">+' + (R.length - S.length) + ' more result' + (R.length - S.length > 1 ? 's' : '') + '</button>' : '') + '</div></div>';
+  }
+  function noteRedraw() { var n = app.querySelector('.hnote'), h = homeNotes(); if (!n) return; if (!h) { n.remove(); return; } n.outerHTML = h; }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest || !t.closest('.hnote')) return;
+    e.preventDefault(); e.stopPropagation();
+    if (t.closest('.hnmore')) { NOTEX = true; noteRedraw(); return; }
+    var C = noteClr();
+    if (t.closest('.hnall')) { noteList().forEach(function (o) { C.push(o.id); }); }
+    else if (t.closest('.hnx')) { C.push(t.closest('.hnr').getAttribute('data-id')); }
+    else { var r = t.closest('.hnr'); if (r) location.hash = r.getAttribute('data-go'); return; }
+    try { localStorage.setItem('dcNoteClr', JSON.stringify(C.slice(-300))); } catch (er) {}
+    noteRedraw();
+  }, true);
   function home() {
     var sq = [['#schedule', 'schedule', 'Season', 'Schedule'], ['#results', 'results', 'Match', 'Results'], ['#roster', 'roster', 'Davie', 'Roster'],
               ['#mywrestlers', 'star', 'My', 'Wrestlers'], ['#rankings', 'rank', 'Team', 'Stats'], ['#matchups', 'vs', 'Opponent', 'Matchups']];
-    return '<div class="dir' + (HOMEREADY ? '' : ' hwait') + '">' + homeHead() + '<div class="dsq">' + sq.map(function (x) { return '<a href="' + x[0] + '">' + svgI(x[1]) + '<b>' + x[2] + '<br>' + x[3] + '</b></a>'; }).join('') + '</div>' +
+    return '<div class="dir' + (HOMEREADY ? '' : ' hwait') + '">' + homeHead() + homeNotes() + '<div class="dsq">' + sq.map(function (x) { return '<a href="' + x[0] + '">' + svgI(x[1]) + '<b>' + x[2] + '<br>' + x[3] + '</b></a>'; }).join('') + '</div>' +
       '<a href="#sources" class="dbar">' + svgI('src') + '<span class="dbt"><b>Data Sources</b></span></a></div>';
   }
   /* Sized from what's on screen: the header's visible bottom (it sits below the phone's status bar in the installed app) to the
