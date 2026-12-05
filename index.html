@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205093102"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205093137"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2856,7 +2856,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var tw = function (txt, font, ls) { MC.font = font; return MC.measureText(txt).width + (ls || 0) * txt.length; };
     var FB = getComputedStyle(document.body).getPropertyValue('--body') || 'Barlow, sans-serif';
     var hdr = function (rd) { var r = rd[0].r; return /quarter/i.test(r) ? 'Quarterfinals' : /semi/i.test(r) && !/consi/i.test(r) ? 'Semifinals' : /^finals?$|1st/i.test(r) ? 'Final' : r.replace(/-/g, ' '); };
-    var nameW = function (p) { if (!p || !p.n) return 0; var real = p.t || p.w; return tw(fx(real ? (p.sd ? p.sd + ' ' : '') + p.n : p.n), '700 12.5px ' + FB) + (real && p.t ? tw(' ' + (p.t === 'DAVI' ? 'DAV' : p.t), '600 10.5px ' + FB) : 0); };
+    var nameW = function (p) { if (!p || !p.n) return 0; var real = p.t || p.w; return tw(fx(real ? (p.sd ? p.sd + ' ' : '') + p.n : p.n), '700 12.5px ' + FB) + (real && p.t ? tw(' ' + (p.t === 'DAVI' ? 'DCO' : p.t), '600 10.5px ' + FB) : 0); };
     var CW = rounds.map(function (rd) {
       var w = tw(hdr(rd).toUpperCase(), '700 11px ' + FB, 1.5) + 8;
       rd.forEach(function (b) { w = Math.max(w, nameW(b.a) + 10, nameW(b.b) + 10, tw(brRes(b) || '', '600 10.5px ' + FB) + 14, tw('Bye', '400 12.5px ' + FB) + 10); });
@@ -2899,7 +2899,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
           var tx = real ? fx((p.sd ? p.sd + ' ' : '') + p.n) : p && p.n ? fx(p.n) : (b.st === 'bye' ? 'Bye' : '');
           var nh = real ? brHref(t, p) : '';
           if (tx) g += (nh ? '<a href="' + esc(nh) + '"><rect x="' + X(k) + '" y="' + (y - 22) + '" width="' + (cw - 4) + '" height="24" fill="transparent"/>' : '') +
-            '<text x="' + (X(k) + 4) + '" y="' + (y - 6) + '" class="brn' + (mine ? ' me' : dv ? ' dv' : '') + (won ? ' w' : '') + (lost ? ' l' : '') + (!real ? ' gh' : '') + (nh ? ' lk' : '') + '">' + esc(tx) + (real && p.t ? ' <tspan class="brt">' + esc(p.t === 'DAVI' ? 'DAV' : p.t) + '</tspan>' : '') + '</text>' + (nh ? '</a>' : '');
+            '<text x="' + (X(k) + 4) + '" y="' + (y - 6) + '" class="brn' + (mine ? ' me' : dv ? ' dv' : '') + (won ? ' w' : '') + (lost ? ' l' : '') + (!real ? ' gh' : '') + (nh ? ' lk' : '') + '">' + esc(tx) + (real && p.t ? ' <tspan class="brt">' + esc(p.t === 'DAVI' ? 'DCO' : p.t) + '</tspan>' : '') + '</text>' + (nh ? '</a>' : '');
         });
         g += '<path d="M' + (X(k) + cw) + ' ' + P.a + 'V' + P.b + '" class="brl' + (me ? ' me' : '') + '"/>';
         var lab = brRes(b); if (lab) g += (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' : '') + '<text x="' + (X(k) + cw - 6) + '" y="' + ((P.a + P.b) / 2 - 1) + '" text-anchor="end" class="brr' + (b.st === 'live' || b.st === 'on-deck' ? ' lv' : me ? ' me' : '') + '">' + esc(lab) + '</text>' + (url ? '</a>' : '');
@@ -3475,6 +3475,9 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
        (Neil, 2026-12-05: "How do I see Aiden's bracket for the day"; it opened on the top of the championship side while he was in consolation) */
     var hlc = app.querySelector('.wcard.tc.hl'); if (hlc) setTimeout(function () { try { hlc.scrollIntoView({ block: 'center' }); } catch (e) {} }, 80);   /* a mat box's link outlines its bout (2026-12-05) */
     if (/-br-/.test(id) && app.querySelector('.brf')) { var mes = app.querySelectorAll('text.brn.me'), mel = mes[mes.length - 1]; if (mel) setTimeout(function () { try { mel.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {} }, 80); }
+    /* a weight's bracket opened without a wrestler (weight picker, Overview): open on the latest Davie bout drawn, consolation after championship
+       (Neil, 2026-12-05: "I'm wanting to see Emilio's bracket for today, but it's showing me the bracket from yesterday") */
+    else if (/-br(-|$)/.test(id) && !/-mat-/.test(id)) { var dvs = app.querySelectorAll('text.brn.dv'), dvl = dvs[dvs.length - 1]; if (dvl) setTimeout(function () { try { dvl.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {} }, 80); }
     fadeLong();
   }
   /* Long text fades out at the edge instead of ending in "…" (Neil, 2026-11-22: "use the fade everywhere") */
