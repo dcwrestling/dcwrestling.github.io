@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205105633"><meta name="code" content="f37f472802a8"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205105700"><meta name="code" content="438a7d7bcfdc"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -855,7 +855,6 @@ html.draft .seg.slim a, .seg.slim a { min-height: 0 !important; height: 36px; pa
    carries no mat colors, so nothing is colored until it does) */
 .tc .rc .tm .pd { color: var(--muted); margin: 0 2px; }   /* live = the IN PROGRESS yellow (Neil, 2026-12-05) */ .tc .rc.live .tm { color: var(--fg); font-size: 19px; }
 .tc .n1, .tc .n2, .tc .n3 { grid-column: 2; min-width: 0; display: flex; justify-content: center; align-items: baseline; white-space: nowrap; }
-.mcl { display: inline-block; width: 5px; height: .95em; border-radius: 2px; margin-right: 6px; vertical-align: -.1em; flex: none; } .mcl.g { background: #1fa85a; } .mcl.r { background: #e0352b; }   /* mat color, like the ankle band */
 .tc .n1 { grid-row: 1; } .tc .n2 { grid-row: 2; line-height: 1; } .tc .n3 { grid-row: 3; }
 .tc .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.15; }
 .tc .nm { flex: 0 1 auto !important; width: auto !important; text-align: center; } .tc .nm a { color: inherit; } .tc .dv .nm, .tc .dv .nm a { color: var(--accent); }
@@ -1700,7 +1699,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
      names to the wrestler / opponent page, codes to the school, the left block to the bracket at this bout, the right block (and the
      rest of the card) to the mat's bout list, the bracket, or the match page */
   function tcard(o) {
-    var side = function (p, cls) { var ld = o.lead ? ((cls === 'n1') === (o.lead === 1) ? ' lead' : ' trail') : ''; return '<div class="' + cls + (p.dv ? ' dv' : '') + ld + '"><span class="nm">' + (p.mc ? '<i class="mcl ' + p.mc + '" title="' + (p.mc === 'g' ? 'Green' : 'Red') + ' on the mat"></i>' : '') + p.html + (p.gr ? '<span class="xgr">(' + esc(p.gr) + ')</span>' : '') + '</span>' +
+    var side = function (p, cls) { var ld = o.lead ? ((cls === 'n1') === (o.lead === 1) ? ' lead' : ' trail') : ''; return '<div class="' + cls + (p.dv ? ' dv' : '') + ld + '"><span class="nm">' + p.html + (p.gr ? '<span class="xgr">(' + esc(p.gr) + ')</span>' : '') + '</span>' +
       (p.code ? '<a class="sc" href="' + esc(p.code.href) + '">' + esc(p.code.c) + '</a>' : '') + '</div>'; };
     var R = o.R, tm = String(R.time || '').replace(/\s?([AP]M)\b/g, '<small> $1</small>');
     return '<div class="wr cdw' + (R.href ? ' tapc" data-go="' + esc(R.href) : '') + '"><div class="wcard tc' + (o.hl ? ' hl' : '') + '"' + (o.bn ? ' data-bout="' + esc(o.bn) + '"' : '') + '>' +
@@ -1733,7 +1732,6 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     else if ((lv = liveRight(t, x, b))) { var sp = String(lv.big).split('\u2013'), la = +sp[0], lc = +sp[1];
       R = { cls: 'live', top: '<span class="res">\u25CF LIVE</span>', time: tScore(la, lc), sub: String(lv.est || '').toUpperCase(), href: b.mat ? tMatHref(t, b.mat, b.bout) : lh, lead: la > lc ? 1 : la < lc ? 2 : 0 }; }
     else { var w = tWhen(b); R = { cls: 'up', top: w.top, time: w.time, sub: w.sub, href: b.mat ? tMatHref(t, b.mat, b.bout) : lh }; }
-    if (b.color === 'green' || b.color === 'red') { A.mc = b.color === 'green' ? 'g' : 'r'; B.mc = b.color === 'green' ? 'r' : 'g'; }   /* mat color from Flo's bout details, posted before the bout (Neil, 2026-12-05) */
     return tcard({ wt: b.weight || x.weight, rnd: rAb(b.round), lhref: lh, A: A, B: B, R: R, bn: b.bout, lead: R.lead || 0 });
   }
   function boutCard(t, x, b) {
