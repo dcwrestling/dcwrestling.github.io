@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205094253"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205094319"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -362,6 +362,7 @@ td.num, th.num { text-align: right; }
 #sc.brpage .brsc { overflow: visible; margin: 0; padding: 0 0 6px; }
 #sc.brpage #app { width: max-content; min-width: 100%; max-width: none; }
 #sc.brpage .brfix { position: sticky; left: 0; width: min(calc(100vw - 32px), 760px); box-sizing: border-box; }
+.brsvg .brhbg { fill: var(--bg); } .brsvg { overflow: visible; }
 .brsvg .brh { font: 700 11px var(--body); letter-spacing: 1.5px; fill: var(--muted); }
 .brsvg .brl { stroke: var(--ring); stroke-width: 1.3; fill: none; } .brsvg .brl.me { stroke: var(--accent); stroke-width: 2.6; }
 .brsvg .brn { font: 400 12.5px var(--body); fill: var(--fg); } .brsvg .brn.w { font-weight: 700; } .brsvg .brn.l { fill: var(--muted); }
@@ -2894,10 +2895,10 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       });
     });
     var H = 0; pos.forEach(function (P) { P.forEach(function (p) { H = Math.max(H, p.b); }); }); H += 22;
-    var names = ['', '', '', '', ''];
+    var names = ['', '', '', '', ''], hg = '';
     rounds.forEach(function (rd, k) {
       var nm = hdr(rd); cw = CW[k];
-      g += '<text x="' + (X(k) + cw / 2) + '" y="14" text-anchor="middle" class="brh">' + esc(nm.toUpperCase()) + '</text>';   /* centered over its column */
+      hg += '<text x="' + (X(k) + cw / 2) + '" y="14" text-anchor="middle" class="brh">' + esc(nm.toUpperCase()) + '</text>';   /* centered over its column */
       rd.forEach(function (b, j) {
         var P = pos[k][j], me = focus && [b.a, b.b].some(function (p) { return p && p.n === focus; });
         if (BRMATSEL && MS(b.mat || MATGUESS[String(b.mn)] || '') === BRMATSEL && b.st !== 'completed') g += '<rect x="' + (X(k) - 2) + '" y="' + (P.a - 22) + '" width="' + (cw + 4) + '" height="' + (P.b - P.a + 28) + '" rx="7" class="brmat"/>';
@@ -2920,13 +2921,16 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     });
     var L = rounds.length, fb = rounds[L - 1][0], fp = pos[L - 1][0], fy = (fp.a + fp.b) / 2, w = fb && fb.st === 'completed' ? [fb.a, fb.b].filter(function (p) { return p && p.w; })[0] : null;
     cw = Math.ceil(Math.max(70, tw(endLabel.toUpperCase(), '700 11px ' + FB, 1.5) + 8, w ? nameW(w) + 10 : tw(endLabel, '400 12.5px ' + FB) + 10));
-    g += '<text x="' + (X(L) + cw / 2) + '" y="14" text-anchor="middle" class="brh">' + esc(endLabel.toUpperCase()) + '</text><line x1="' + X(L) + '" y1="' + fy + '" x2="' + (X(L) + cw) + '" y2="' + fy + '" class="brl' + (w && w.n === focus ? ' me' : '') + '"/>' +
+    hg += '<text x="' + (X(L) + cw / 2) + '" y="14" text-anchor="middle" class="brh">' + esc(endLabel.toUpperCase()) + '</text>';
+    g += '<line x1=""' + X(L) + '" y1="' + fy + '" x2="' + (X(L) + cw) + '" y2="' + fy + '" class="brl' + (w && w.n === focus ? ' me' : '') + '"/>' +
       (function () {   /* the winner's line reads like every other name: seed, team, and a link to his page (2026-11-25) */
         if (!w) return '<text x="' + (X(L) + 4) + '" y="' + (fy - 6) + '" class="brn gh">' + esc(endLabel) + '</text>';
         var wh = brHref(t, w), tx = (w.sd ? w.sd + ' ' : '') + fx(w.n);
         return (wh ? '<a href="' + esc(wh) + '">' : '') + '<text x="' + (X(L) + 4) + '" y="' + (fy - 6) + '" class="brn w' + (w.t === 'DAVI' ? ' dv' : '') + (w.n === focus ? ' me' : '') + (wh ? ' lk' : '') + '">' + esc(tx) + (w.t ? ' <tspan class="brt">' + esc(w.t === 'DAVI' ? 'DAV' : w.t) + '</tspan>' : '') + '</text>' + (wh ? '</a>' : '');
       })();
     var Wd = X(L) + cw + 10;
+    /* round names stay at the top while scrolling down (Neil, 2026-12-05: "when you scroll down ... those headers stop at the screen"): drawn last, on their own strip, moved by brStick() */
+    g += '<g class="brhg"><rect x="0" y="-4" width="' + Wd + '" height="26" class="brhbg"/>' + hg + '</g>';
     return '<div class="brsc"><svg class="brsvg" width="' + Wd + '" height="' + H + '" viewBox="0 0 ' + Wd + ' ' + H + '">' + g + '</svg></div>';
   }
   function brMats(t) {
@@ -3425,7 +3429,19 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
      pinched (the app's tab bar and header must stay put), so the bracket drawings scale themselves, about the point between the fingers,
      from 35% to 200%, full screen or not. The zoom stays while the bracket refreshes and resets when another page opens. */
   var BRZ = 1;
-  function brZoomApply() { Array.prototype.forEach.call(document.querySelectorAll('.brsc'), function (e) { e.style.zoom = BRZ === 1 ? '' : String(BRZ); }); }
+  function brStick() {
+    var full = document.documentElement.classList.contains('brfull'), box = full ? document.querySelector('.brbody') : SC;
+    if (!box || !(full || SC.classList.contains('brpage'))) return;
+    var cs = getComputedStyle(box), top = box.getBoundingClientRect().top + (full ? parseFloat(cs.paddingTop) || 0 : 0) - (full ? 18 : 0);
+    Array.prototype.forEach.call(document.querySelectorAll('svg.brsvg'), function (sv) {
+      var g = sv.querySelector('.brhg'); if (!g) return;
+      var r = sv.getBoundingClientRect(), H = +sv.getAttribute('height') || 0, z = r.height && H ? r.height / H : 1;
+      var dy = Math.max(0, Math.min((top - r.top) / z, H - 60));
+      g.setAttribute('transform', dy ? 'translate(0 ' + dy.toFixed(1) + ')' : '');
+    });
+  }
+  var BRSTK = 0; document.addEventListener('scroll', function () { if (!BRSTK) BRSTK = requestAnimationFrame(function () { BRSTK = 0; brStick(); }); }, true);
+  function brZoomApply() { Array.prototype.forEach.call(document.querySelectorAll('.brsc'), function (e) { e.style.zoom = BRZ === 1 ? '' : String(BRZ); }); brStick(); }
   (function () {
     var d0 = 0, z0 = 1, mx = 0, my = 0, C = null;
     var box = function () { return document.documentElement.classList.contains('brfull') ? document.querySelector('.brbody') : SC.classList.contains('brpage') ? SC : null; };
@@ -3513,7 +3529,8 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
     /* "Showing his path": open on his latest match, which is the last one drawn: consolation after championship, later rounds to the right
        (Neil, 2026-12-05: "How do I see Aiden's bracket for the day"; it opened on the top of the championship side while he was in consolation) */
     var hlc = app.querySelector('.wcard.tc.hl'); if (hlc) setTimeout(function () { try { hlc.scrollIntoView({ block: 'center' }); } catch (e) {} }, 80);   /* a mat box's link outlines its bout (2026-12-05) */
-    if (BRZ !== 1) brZoomApply();   /* keep the pinch zoom through refreshes */
+    if (BRZ !== 1) brZoomApply();
+    brStick();   /* keep the pinch zoom through refreshes */
     if (/-br-/.test(id) && app.querySelector('.brf')) { var mes = app.querySelectorAll('text.brn.me'), mel = mes[mes.length - 1]; if (mel) setTimeout(function () { try { mel.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {} }, 80); }
     /* a weight's bracket opened without a wrestler (weight picker, Overview): open on the latest Davie bout drawn, consolation after championship
        (Neil, 2026-12-05: "I'm wanting to see Emilio's bracket for today, but it's showing me the bracket from yesterday") */
