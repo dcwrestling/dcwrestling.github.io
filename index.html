@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205074415"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205074438"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1582,7 +1582,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var opp = b.opp ? esc(b.opp) : (b.wl ? 'Opponent not posted' : 'Opponent TBD');
     return card({ weight: b.weight || x.weight, level: x.level, name: x.name,
       l2: (b.wl ? '<span class="wl ' + cls + '">' + b.wl + '</span>' : '') + '<span class="crd">' + esc(roundPlace(b.round, b.wl)) + '</span>',
-      l3: '<span class="cvs">vs</span> <span class="cop">' + opp + '</span>' + grSp(oppGr(b.opp, b.oppTeam)) + (b.oppTeam ? '<span class="csch">' + esc(b.oppTeam) + '</span>' : ''),
+      l3: '<span class="cvs">vs</span> <span class="cop">' + opp + '</span>' + grSp(tGr(t, b.opp, b.oppTeam)) + (b.oppTeam ? '<span class="csch">' + esc(b.oppTeam) + '</span>' : ''),
       right: liveRight(t, x, b) || boutRight(b) });
   }
   /* Live score while a Davie bout is on the mat, from FloWrestling's bracket read (~every 20 s; Flo gives the score, not the period or clock)
@@ -1841,7 +1841,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       R.sort(function (p, q) { return (+String(p.b.bout).replace(/\D/g, '') || 9999) - (+String(q.b.bout).replace(/\D/g, '') || 9999); });
       h += '<h2>Today · ' + esc(t.name) + '</h2>' + (R.length ? '<div class="list">' + R.map(function (r) {
         var et = etaTxt(r.b);
-        return '<a class="row in" href="' + esc(r.h) + '"><div class="t"><div class="n">' + esc(r.b.opp) + grSp(oppGr(r.b.opp, r.b.oppTeam)) + (r.b.oppTeam ? ' <span class="opp-tm">' + esc((t.bracketTeams || {})[r.b.oppTeam] || r.b.oppTeam) + '</span>' : '') + '</div><div class="m">vs ' + esc(r.x.name) + ' · ' + (r.x.weight || '') + ' · ' + esc(roundName(r.b.round)) + (r.b.bout ? ' · Bout ' + esc(r.b.bout) : '') + (et ? ' · ' + esc(et) : '') + '</div></div></a>';
+        return '<a class="row in" href="' + esc(r.h) + '"><div class="t"><div class="n">' + esc(r.b.opp) + grSp(tGr(t, r.b.opp, r.b.oppTeam)) + (r.b.oppTeam ? ' <span class="opp-tm">' + esc((t.bracketTeams || {})[r.b.oppTeam] || r.b.oppTeam) + '</span>' : '') + '</div><div class="m">vs ' + esc(r.x.name) + ' · ' + (r.x.weight || '') + ' · ' + esc(roundName(r.b.round)) + (r.b.bout ? ' · Bout ' + esc(r.b.bout) : '') + (et ? ' · ' + esc(et) : '') + '</div></div></a>';
       }).join('') + '</div>' : '<p class="mu-note">No Davie opponents set right now. <a href="#' + t.id + '-next">Bout list &#8250;</a></p>');
     });
     var L = E ? D.schedule.filter(function (s) { var X = evInfo(s); return s.date >= D.today && X && X.lineups && X.lineups.length && s.genders.indexOf('boys') >= 0; }) : [];
@@ -3645,6 +3645,9 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   /* an opponent's grade from RankWrestlers' roster of his school (site/grades.json, tools/grades_refresh.py; Neil, 2026-11-29: "Looking too hard
      to find class of guys"); '' when the school or wrestler isn't on RankWrestlers */
   function oppGr(name, team) { var T = D.oppGrades && D.oppGrades[team]; return (T && name && T[rkKey(name)]) || ''; }
+  /* the grade from the tournament's own entry list when RankWrestlers (NC only) has none: out-of-state opponents had no grade on the
+     bout cards (Neil's 7:43 AM screenshot, 2026-12-05: Taylon Winker, Finn Annan) */
+  function tGr(t, name, team) { var g = oppGr(name, team); if (g || !t || !t.brackets || !name) return g; var e = entOf(t, name, teamCode(t, team)); return (e && e.g) || ''; }
   function grSp(g) { return g ? '<span class="xgr">' + esc(g) + '</span>' : ''; }
   function grOf(x) {
     var y = D.gradYears && D.gradYears[x.name], end = parseInt(String(D.season).slice(0, 4), 10) + 1;
