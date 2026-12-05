@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205115331"><meta name="code" content="4bd0c76e6a29"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205115414"><meta name="code" content="c7fc470e6e0c"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1621,9 +1621,11 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
        "start" while nothing had begun; Carson Worrick showed ~7:47 with three bouts ahead of him on Mat 10) */
     var q = matAhead(b), qs = q.n ? ' (' + q.n + ' ahead)' : '';   /* one line (Neil, 2026-12-05: "Est. ~8:00 am (8 bouts ahead) ... each bout is now 5 lines tall") */   /* bouts ahead on his mat, on every card (Neil, 2026-12-05) */
     if (q.n && d.getTime() < Date.now() + q.n * 5 * 60000) {   /* the queue sets the time when the clock estimate is too soon */
-      var qt = new Date(Date.now() + matMins(q) * 60000);
+      var mmE = matMins(q), qt = new Date(Date.now() + mmE * 60000);
+      if (mmE < 15) return 'Est. <15 min' + qs;   /* Neil, 2026-12-05 */
       return 'Est. ~' + hm(qt) + qs;   /* bouts on a mat show the exact minute, one mat-pace apart; quarter-hour rounding put #774 and #777 both at 12:15 and #768 to #771 4 min apart on a 5.8-min mat (Neil, 2026-12-05: "two minutes isn't accurate or probable") */
     }
+    if (q.n && d.getTime() - Date.now() < 15 * 60000) return 'Est. <15 min' + qs;   /* Neil, 2026-12-05 */
     if (Date.now() > d.getTime()) return 'Any minute';
     /* further out: a likely range, narrowing as the bout gets closer (Neil, 2026-11-26) */
     var lo = b.etaLo && new Date(b.etaLo), hi = b.etaHi && new Date(b.etaHi);
@@ -1688,7 +1690,10 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     if (mat) {
       var q = matAhead({ mat: mat, bout: bn });
       if (!q.n) return { top: top, time: 'Any minute', sub: 'UP NEXT' };
-      var qt = new Date(now + matMins(q) * 60000);
+      var mm = matMins(q), qt = new Date(now + mm * 60000);
+      /* close but not up next: "Est. <15 min" rather than a clock time (Neil, 2026-12-05: "up next is a good placeholder versus having to
+         estimate a time. Also, you can say est. <15 min for matches getting close but not yet up next") */
+      if (mm < 15) return { top: top, time: 'Est. <15 min', sub: q.n + ' AHEAD', soon: 1 };
       return { top: top, time: '~' + hm(qt), sub: q.n + ' AHEAD' };   /* bouts on a mat show the exact minute, one mat-pace apart; quarter-hour rounding put #774 and #777 both at 12:15 and #768 to #771 4 min apart on a 5.8-min mat (Neil, 2026-12-05: "two minutes isn't accurate or probable") */
     }
     var lo = b.etaLo && new Date(b.etaLo), hi = b.etaHi && new Date(b.etaHi);
