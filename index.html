@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205092905"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205092935"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1565,7 +1565,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   function resParts(b) {
     var r = parseResult(b.result || ''), m = r.method;
     if (!m && /medical forfeit/i.test(b.result || '')) m = 'Medical forfeit';
-    var SH = { 'Fall': 'Fall', 'Tech fall': 'Tech fall', 'Major decision': 'Major dec.', 'Decision': 'Decision', 'Forfeit': 'Forfeit', 'Medical forfeit': 'Med. forfeit', 'Injury default': 'Injury def.', 'Disqualification': 'DQ', 'Sudden victory': 'Sudden vic.', 'Tiebreaker': 'Tiebreaker' };
+    var SH = { 'Fall': 'Fall', 'Tech fall': 'Tech fall', 'Major decision': 'Major dec.', 'Decision': 'Decision', 'Forfeit': 'Forfeit', 'Medical forfeit': 'Med. forfeit', 'Injury default': 'Injury def.', 'Default': 'Default', 'Disqualification': 'DQ', 'Sudden victory': 'Sudden vic.', 'Tiebreaker': 'Tiebreaker' };
     var label = SH[m] || m || '';
     if (r.a !== '' && r.b !== '') return { big: r.a + '–' + r.b, med: label + (r.time && m !== 'Fall' ? ' ' + r.time : '') };
     if (m === 'Fall') return { big: 'Fall', med: r.time || '' };
@@ -1896,7 +1896,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   }
   function homeNotes() {
     var R = noteList(); if (!R.length) return '';
-    var how = function (r) { var m = String(r || '').match(/^(Fall|Tech fall|Major decision|Decision|Forfeit|Injury default|Disqualification|Sudden victory|Tiebreaker)/i); return m ? m[1].toLowerCase() : ''; };
+    var how = function (r) { var m = String(r || '').match(RES_RX); return m ? m[1].toLowerCase() : ''; };
     var sc = function (r) { return (String(r || '').match(/\d+-\d+|\d+:\d\d/) || [''])[0]; };
     var ago = function (s) { var m = s ? Math.round((Date.now() - new Date(s).getTime()) / 60000) : NaN; return isNaN(m) ? '' : m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
     var S = NOTEX ? R : R.slice(0, 3);
@@ -2402,7 +2402,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var M = x.matches.filter(function (m) { return m.ev === e.id; }), m = M[i];
     if (!m) return null;
     var win = m.wl === 'W', r = parseResult(m.result || '');
-    var abbr = { 'Fall': 'F', 'Tech fall': 'TF', 'Major decision': 'MD', 'Decision': 'DEC', 'Forfeit': 'FOR' };
+    var abbr = RES_AB;
     var tag = (abbr[r.method] || r.method || (win ? 'W' : 'L')) + (r.time ? ' ' + r.time : '');
     var xx = { name: x.name, weight: m.weight, level: x.level }, b = { round: m.round, opp: m.opp, oppTeam: m.oppTeam, moves: m.moves, result: m.result };
     var side = function (name, team, score, won) { return '<div class="fside' + (won ? ' won' : '') + '"><span class="fname">' + esc(name) + '</span><span class="fteam">' + esc(team) + '</span><span class="fscore">' + (score === '' ? '' : esc(score)) + '</span><span class="fbar"></span></div>'; };
@@ -2632,9 +2632,12 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     if (b.url) return '<a class="boutlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + boutRow(b) + '<span class="bl">Open this bout on FloWrestling &#8599;</span></a>';
     return '<a class="boutlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + boutRow(b) + '<span class="bl">Open on FloWrestling &#8599; <span class="blw">(' + x.weight + ' lb bracket)</span></span></a>';
   }
+  /* every way a bout ends, as filed (one list for the scorebooks and match lists: Bout #561's "Default · 4:00" showed a bare "W 4:00", Neil 2026-12-05) */
+  var RES_RX = /^(Tech fall|Fall|Major decision|Decision|Medical forfeit|Forfeit|Injury default|Default|Disqualification|Sudden victory|Tiebreaker)/i;
+  var RES_AB = { 'Fall': 'F', 'Tech fall': 'TF', 'Major decision': 'MD', 'Decision': 'DEC', 'Medical forfeit': 'MFF', 'Forfeit': 'FOR', 'Injury default': 'INJ', 'Default': 'DEF', 'Disqualification': 'DQ', 'Sudden victory': 'SV', 'Tiebreaker': 'TB' };
   function parseResult(res) {
     var m = { method: '', a: '', b: '', time: '' };
-    var mm = res.match(/^(Tech fall|Fall|Major decision|Decision|Forfeit|Injury default|Disqualification|Sudden victory|Tiebreaker)/i); if (mm) m.method = mm[1].charAt(0).toUpperCase() + mm[1].slice(1).toLowerCase();
+    var mm = res.match(RES_RX); if (mm) m.method = mm[1].charAt(0).toUpperCase() + mm[1].slice(1).toLowerCase();
     var sc = res.match(/(\d+)\s*[-–]\s*(\d+)/); if (sc) { m.a = sc[1]; m.b = sc[2]; }
     var tm = res.match(/(\d+:\d\d)/); if (tm) m.time = tm[1];
     return m;
@@ -2714,7 +2717,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var win = b.wl === 'W';
     var fact = function (k, v) { return v ? '<div class="mrow2"><span class="mk">' + k + '</span><span class="mv">' + esc(v) + '</span></div>' : ''; };
     var r = parseResult(b.result || '');
-    var abbr = { 'Fall': 'F', 'Tech fall': 'TF', 'Major decision': 'MD', 'Decision': 'DEC', 'Forfeit': 'FOR', 'Injury default': 'INJ', 'Disqualification': 'DQ', 'Sudden victory': 'SV', 'Tiebreaker': 'TB' };
+    var abbr = RES_AB;
     var tag = (abbr[r.method] || r.method || (win ? 'W' : 'L')) + (r.time ? ' ' + r.time : '');
     var myCode = 'DAVI', oppCode = code || (b.oppTeam || '').slice(0, 4).toUpperCase();
     var side = function (name, team, score, won) {
