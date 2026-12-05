@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205090031"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205090104"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -838,8 +838,9 @@ html.draft .seg.slim a, .seg.slim a { min-height: 0 !important; height: 36px; pa
 .tc .rc.live { border-color: color-mix(in srgb, var(--live) 40%, var(--line)); box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--live) 75%, transparent), 0 0 12px color-mix(in srgb, var(--live) 30%, transparent); }   /* a glow from under the box, not a hard line (Neil, 2026-12-05) */ .tc .rc.live .res { color: var(--live); }
 /* who's ahead in a live bout (Neil, 2026-12-05: "make it a little bit more clear who's got what ... wrestler names be red and green"):
    the leader's name and points green, the other red; the dash grey; tied stays plain */
-.tc .lead .nm, .tc .lead .nm a { color: var(--win) !important; } .tc .trail .nm, .tc .trail .nm a { color: var(--loss) !important; }
-.tc .rc .tm .pw { color: var(--win); } .tc .rc .tm .pl { color: var(--loss); } .tc .rc .tm .pd { color: var(--muted); margin: 0 2px; }   /* live = the IN PROGRESS yellow (Neil, 2026-12-05) */ .tc .rc.live .tm { color: var(--fg); font-size: 19px; }
+/* leader green / trailer red taken off the same morning (Neil: "No, green and red are based on mat assigned colors"; Flo's bout data
+   carries no mat colors, so nothing is colored until it does) */
+.tc .rc .tm .pd { color: var(--muted); margin: 0 2px; }   /* live = the IN PROGRESS yellow (Neil, 2026-12-05) */ .tc .rc.live .tm { color: var(--fg); font-size: 19px; }
 .tc .n1, .tc .n2, .tc .n3 { grid-column: 2; min-width: 0; display: flex; justify-content: center; align-items: baseline; white-space: nowrap; }
 .tc .n1 { grid-row: 1; } .tc .n2 { grid-row: 2; line-height: 1; } .tc .n3 { grid-row: 3; }
 .tc .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.15; }
@@ -1681,7 +1682,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
      names to the wrestler / opponent page, codes to the school, the left block to the bracket at this bout, the right block (and the
      rest of the card) to the mat's bout list, the bracket, or the match page */
   function tcard(o) {
-    var side = function (p, cls) { var ld = o.lead ? ((cls === 'n1') === (o.lead === 1) ? ' lead' : ' trail') : ''; return '<div class="' + cls + (p.dv ? ' dv' : '') + ld + '"><span class="nm">' + p.html + (p.gr ? grSp(p.gr) : '') + '</span>' +
+    var side = function (p, cls) { var ld = o.lead ? ((cls === 'n1') === (o.lead === 1) ? ' lead' : ' trail') : ''; return '<div class="' + cls + (p.dv ? ' dv' : '') + ld + '"><span class="nm">' + p.html + (p.gr ? '<span class="xgr">(' + esc(p.gr) + ')</span>' : '') + '</span>' +
       (p.code ? '<a class="sc" href="' + esc(p.code.href) + '">' + esc(p.code.c) + '</a>' : '') + '</div>'; };
     var R = o.R, tm = String(R.time || '').replace(/\s?([AP]M)\b/g, '<small> $1</small>');
     return '<div class="wr cdw' + (R.href ? ' tapc" data-go="' + esc(R.href) : '') + '"><div class="wcard tc' + (o.hl ? ' hl' : '') + '"' + (o.bn ? ' data-bout="' + esc(o.bn) + '"' : '') + '>' +
@@ -1690,13 +1691,16 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   }
   function tScore(a, c) { a = +a; c = +c; var k = function (v, o) { return v > o ? 'pw' : v < o ? 'pl' : ''; };
     return '<span class="' + k(a, c) + '">' + a + '</span><span class="pd">\u2013</span><span class="' + k(c, a) + '">' + c + '</span>'; }
+  /* every wrestler's class in parentheses, Davie's too (Neil, 2026-12-05: "put the class of the wrestler in parentheses to separate it a bit
+     from the school code" / "Why are we not doing that for the Davie wrestlers?") */
+  function tDvGr(t, name) { try { return grOf({ name: name, gender: t.gender === 'girls' ? 'girls' : 'boys' }) || ''; } catch (e) { return ''; } }
   function tBrPath(t, x) { return '#' + t.id + '-br-' + brSlugFor(t, x.name, x.weight, x.level === 'JV') + '-' + slug(x.name); }
   /* a Davie bout as the tournament card (null: not one the new card covers, e.g. no bout number yet) */
   function tBout(t, x, b) {
     if (!tcOK(t) || !b || b.bye || (!b.bout && !done(b)) || (b.result && !done(b))) return null;
     var i = x.bouts.indexOf(b), lh = tBrPath(t, x), oh = b.opp ? oppPageFor(t, b) : '';
     var opp = b.opp ? esc(shortNm(b.opp)) : esc(b.wl ? 'Opponent not posted' : 'Opponent TBD');
-    var A = { html: '<a class="nlk" href="' + esc(davHref(t, x)) + '">' + esc(shortNm(x.name)) + '</a>', code: tCode(t, 'Davie County'), dv: true };
+    var A = { html: '<a class="nlk" href="' + esc(davHref(t, x)) + '">' + esc(shortNm(x.name)) + '</a>', code: tCode(t, 'Davie County'), dv: true, gr: tDvGr(t, x.name) };
     var B = { html: oh ? '<a class="nlk" href="' + esc(oh) + '">' + opp + '</a>' : '<span>' + opp + '</span>', gr: b.opp ? tGr(t, b.opp, b.oppTeam) : '', code: b.oppTeam ? tCode(t, b.oppTeam) : null };
     var R, lv;
     if (done(b)) { var p = resParts(b), pin = /^fall$/i.test(p.big);
@@ -3029,7 +3033,8 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var tSide = function (p) { if (!p || !p.n) return { html: '<i style="color:var(--muted)">TBD</i>' };
       if (/^(Winner|Loser) of/i.test(p.n)) return { html: '<i style="color:var(--muted)">' + esc(p.n) + '</i>' };
       var dv = p.t === 'DAVI', hh = p.t ? brHref(t, p) : '';
-      return { html: (hh ? '<a class="nlk" href="' + esc(hh) + '">' : '<span>') + esc(shortNm(p.n)) + (hh ? '</a>' : '</span>'), dv: dv,
+      var tmN = (t.bracketTeams || {})[p.t] || p.t, gr = dv ? tDvGr(t, (t.davie.filter(function (d) { return brNorm(d.name) === brNorm(p.n); })[0] || { name: p.n }).name) : (function () { try { return tGr(t, p.n, tmN) || ''; } catch (e) { return ''; } })();
+      return { html: (hh ? '<a class="nlk" href="' + esc(hh) + '">' : '<span>') + esc(shortNm(p.n)) + (hh ? '</a>' : '</span>'), dv: dv, gr: gr,
         code: p.t ? tCode(t, dv ? 'Davie County' : ((t.bracketTeams || {})[p.t] || p.t)) : null }; };
     var tLh = function (w, p) { return '#' + t.id + '-br-' + w.slug + (p && p.n && !/^(Winner|Loser) of/i.test(p.n) ? '-' + slug(p.n) : ''); };
     var allHist = function (live) {   /* finished bouts, most recent first (bout numbers run in order); the winner on top */
