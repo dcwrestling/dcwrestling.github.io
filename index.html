@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205075703"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205075801"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -311,7 +311,7 @@ td.num, th.num { text-align: right; }
 .lvt { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; font-family: var(--display); font-size: 11px; font-weight: 800; letter-spacing: .08em; vertical-align: 2px; background: var(--accent); color: var(--ink); }
 .lvt.jv { background: transparent; color: var(--accent); border: 1.2px solid var(--accent); }
 .wr.cdw { padding: 0; }
-.wcard { display: grid; grid-template-columns: minmax(0, 1fr) 25%; gap: 8px; align-items: center; padding: 12px 14px; }
+.wcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(25%, max-content); gap: 8px; align-items: center; padding: 12px 14px; }
 .cl { min-width: 0; }
 .ctop { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .cnm { font-weight: 700; font-size: 16px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -329,7 +329,7 @@ td.num, th.num { text-align: right; }
 .cbig { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; white-space: nowrap; }
 .cmed { font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.15; color: var(--muted); white-space: nowrap; }
 .tapc { cursor: pointer; } .tapc:active { background: var(--panel2); }   /* a whole bout card opens the bout (Neil, 2026-11-25) */
-.cest { display: block; font-family: var(--display); font-weight: 700; font-size: 13px; line-height: 1.2; color: var(--accent); white-space: pre; margin-top: 1px; }   /* estimated bout time, 2026-11-25 */
+.cest { display: block; font-family: var(--display); font-weight: 700; font-size: 13px; line-height: 1.2; color: var(--accent); white-space: nowrap; margin-top: 1px; }   /* estimated bout time, 2026-11-25 */
 .bout .eta { color: var(--accent); font-weight: 600; }
 .brsvg .brmat { fill: rgba(232,178,26,.12); stroke: var(--live); stroke-width: 1.6; }
 .wtpick { margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); color: var(--fg); overflow: hidden; }
@@ -1567,7 +1567,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var d = new Date(b.eta); if (isNaN(d)) return '';
     /* the clock estimate can't beat the mat's queue: each bout ahead takes ~5 min at least (2026-12-05: day 2 estimates ran from a 7:21 AM
        "start" while nothing had begun; Carson Worrick showed ~7:47 with three bouts ahead of him on Mat 10) */
-    var q = matAhead(b), qs = q.n ? '\n' + (q.n === 1 ? 'after #' + q.first : q.n + ' bouts ahead') : '';   /* own line on cards (.cest pre-line); a space elsewhere */   /* bouts ahead on his mat, on every card (Neil, 2026-12-05) */
+    var q = matAhead(b), qs = q.n ? ' (' + q.n + ' ahead)' : '';   /* one line (Neil, 2026-12-05: "Est. ~8:00 am (8 bouts ahead) ... each bout is now 5 lines tall") */   /* bouts ahead on his mat, on every card (Neil, 2026-12-05) */
     if (q.n && d.getTime() < Date.now() + q.n * 5 * 60000) {   /* the queue sets the time when the clock estimate is too soon */
       var qt = new Date(Date.now() + q.n * perMat(q.mat) * 60000);
       return 'Est. ~' + hm(qt.getTime() - Date.now() > 20 * 60000 ? q15(qt) : qt) + qs;
