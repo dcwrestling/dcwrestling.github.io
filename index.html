@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205081920"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="build" content="20261205082028"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1592,11 +1592,15 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     if (b.bout) { var mg = !b.mat && MATGUESS[String(b.bout)]; return { k: 'Bout', big: esc(b.bout), med: b.mat ? 'Mat ' + b.mat : mg ? 'Mat ' + mg + ' (likely)' : 'Mat TBD', est: etaTxt(b), cls: 'up' }; }
     return { k: '', big: '–', med: 'Not posted', cls: '' };
   }
+  /* Short names on cards, where the full name gets cut off; wrestler pages keep the full name
+     (Neil, 2026-12-05: "puts Emilio's name as Emilio Abreu anywhere that it is getting cut off") */
+  var SHORTNM = { 'emilio-jose-abreu-jaquez': 'Emilio Abreu' };
+  function shortNm(n) { return SHORTNM[slug(n || '')] || n; }
   function card(p) {
     var R = p.right || { k: '', big: '', med: '' };
     if (p.compact) return '<div class="wcard compact"><div class="cl"><div class="c2">' + wtBadge(p.weight, p.level) + (p.l2 || '') + '</div><div class="c3">' + (p.l3 || '&nbsp;') + '</div></div>' +
       '<div class="cr ' + (R.cls || '') + '"><span class="ck">' + esc(R.k || '') + '</span>' + (R.k2 ? '<span class="ck">' + esc(R.k2) + '</span>' : '') + '<span class="cbig">' + R.big + '</span><span class="cmed">' + esc(R.med || '') + '</span>' + (R.est ? '<span class="cest">' + esc(R.est) + '</span>' : '') + '</div></div>';
-    return '<div class="wcard"><div class="cl"><div class="ctop">' + wtBadge(p.weight, p.level) + '<span class="cnm">' + esc(p.name) + '</span></div>' +
+    return '<div class="wcard"><div class="cl"><div class="ctop">' + wtBadge(p.weight, p.level) + '<span class="cnm">' + esc(shortNm(p.name)) + '</span></div>' +
       '<div class="c2">' + (p.l2 || '&nbsp;') + '</div><div class="c3">' + (p.l3 || '&nbsp;') + '</div></div>' +
       '<div class="cr ' + (R.cls || '') + '"><span class="ck">' + esc(R.k || '') + '</span>' + (R.k2 ? '<span class="ck">' + esc(R.k2) + '</span>' : '') + '<span class="cbig">' + R.big + '</span><span class="cmed">' + esc(R.med || '') + '</span>' + (R.est ? '<span class="cest">' + esc(R.est) + '</span>' : '') + '</div></div>';
   }
@@ -2918,7 +2922,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     L.sort(fin ? function (p, q) { return nb(q.b.mn) - nb(p.b.mn); } : function (p, q) { return rank(p.b.st) - rank(q.b.st) || n(p.b.mn) - n(q.b.mn); });
     /* each name is its own link (Neil, 2026-11-25: tapping Corbin Boyd opened Harris's page): a Davie name opens his page, anyone else his opponent page */
     var nm = function (p, x) { if (!p || !p.n) return '<i style="color:var(--muted)">' + esc(x || 'TBD') + '</i>'; var dv = p.t === 'DAVI', hh = p.t ? brHref(t, p) : '';
-      return (hh ? '<a class="nlk" href="' + esc(hh) + '"' : '<span') + (dv ? ' style="color:var(--accent);font-weight:700"' : '') + '>' + esc(p.n) + (hh ? '</a>' : '</span>') + (p.t ? ' <span class="csch">' + esc(dv ? 'Davie' : ((t.bracketTeams || {})[p.t] || p.t)) + '</span>' : ''); };
+      return (hh ? '<a class="nlk" href="' + esc(hh) + '"' : '<span') + (dv ? ' style="color:var(--accent);font-weight:700"' : '') + '>' + esc(shortNm(p.n)) + (hh ? '</a>' : '</span>') + (p.t ? ' <span class="csch">' + esc(dv ? 'Davie' : ((t.bracketTeams || {})[p.t] || p.t)) + '</span>' : ''); };
     var allHist = function (live) {   /* finished bouts, most recent first (bout numbers run in order); the winner on top */
       var F = [];
       W.filter(function (w) { return !wcur || w === wcur; }).forEach(function (w) {
