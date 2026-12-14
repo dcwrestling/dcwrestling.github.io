@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="fbkey" content="108ed72d7b"><meta name="build" content="20261214130528"><meta name="code" content="41cba29f2dad"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="fbkey" content="108ed72d7b"><meta name="build" content="20261214130806"><meta name="code" content="b9c0e2d9741c"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4017,9 +4017,13 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
   function oppLast(team) {
     var R = (D.oppRecent || {})[team], E = R && (R.events || []).filter(function (e) { return e.kind === 'duals'; })[0]; if (!E) return null;   /* latest DUAL, not a tournament (Neil, 2026-12-14) */
     var by = {}, put = function (wt, nm, win) { wt = parseInt(wt, 10); if (!wt || !nm) return; var L = by[wt] = by[wt] || [], x = L.filter(function (y) { return rkKey(y.name) === rkKey(nm); })[0];
-      if (!x) L.push(x = { name: nm, n: 0, w: 0, l: 0, date: E.date, ev: E.name }); x.n++; if (win === true) x.w++; else if (win === false) x.l++; };
+      if (!x) L.push(x = { name: nm, n: 0, w: 0, l: 0, date: E.date, ev: E.name }); x.n++; x.ord = ++ORD; if (win === true) x.w++; else if (win === false) x.l++; }, ORD = 0;
     if (E.kind === 'duals') (E.duals || []).forEach(function (d) { (d.bouts || []).forEach(function (b) { put(b.wt, b.name, b.win); }); });
     else Object.keys(E.weights || {}).forEach(function (wt) { (E.weights[wt] || []).forEach(function (nm) { put(wt, nm, null); }); });
+    /* one weight per wrestler: the one he wrestled most at that event, ties to the later bout (Neil, 2026-12-14: Drew Lawrence 150 x3 and a
+       157 forfeit at the Cougar Duals was put at 157 while his page said 150) */
+    var seen = {}; Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { var q = rkKey(x.name); (seen[q] = seen[q] || []).push([+k, x.n, x.ord || 0]); }); });
+    Object.keys(by).forEach(function (k) { by[k] = by[k].filter(function (x) { var L = seen[rkKey(x.name)].slice().sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; }); return L[0][0] === +k; }); if (!by[k].length) delete by[k]; });
     Object.keys(by).forEach(function (k) { by[k].sort(function (a, b) { return b.n - a.n; }); });
     return by;
   }
@@ -4137,7 +4141,8 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
     cols.reverse(); cols[cols.length - 1].prim = true;   /* other Davie wrestlers sit to the left of ours (Neil, 2026-11-21) */
     t.forEach(function (r, i) {
       var u = r.id ? 'https://www.rankwrestlers.com/wrestler/' + r.id : '';
-      cols.push({ name: r.name, team: n, tag: i ? 'or' : 'likely', school: lg(ol) + esc(sn), grade: esc(r.gr || '–'), rec: exA(esc(r.rec.replace('-', '–')), u), ftm: '–', bonus: '–',
+      var on = oppNums(r, n);
+      cols.push({ name: r.name, team: n, tag: i ? 'or' : 'likely', school: lg(ol) + esc(sn), grade: esc(r.gr || '–'), rec: exA(esc(r.rec.replace('-', '–')), u), ftm: on.ftm, bonus: on.bonus, om: on.RO, oh: on.h,
         win: exA(f1(r.win), u), adj: exA(f1(r.adj), u), top3: exA(f1(r.top3), u), h2h: exA((r.h2h > 0 ? '+' : '') + f1(r.h2h), u), score: exA(r.score != null ? r.score.toFixed(3) : '–', u),
         rank: exA(r.rec !== '0-0' && !r.lwOnly ? '#' + r.rank + ' ' + esc(o.cls) : '–', u), aa: r.aa ? 'Yes' : '–', rw: u, opp: true });
     });
@@ -4147,7 +4152,8 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
       var s2 = (E.short && E.short[m]) || m, l2 = E.logos && E.logos[m], FE2 = floIn(s.date, m), t2 = oppFor(o2, FE2).filter(function (r) { return r.wt === w; }).sort(function (a, b) { return (b.ew ? 1 : 0) - (a.ew ? 1 : 0) || (b.lw || 0) - (a.lw || 0) || a.rank - b.rank; });
       others.push(s2);
       t2.forEach(function (r, i) { var u = r.id ? 'https://www.rankwrestlers.com/wrestler/' + r.id : '';
-        cols.push({ name: r.name, team: m, tag: i ? 'or' : 'likely', school: lg(l2) + esc(s2), grade: esc(r.gr || '–'), rec: exA(esc(r.rec.replace('-', '–')), u), ftm: '–', bonus: '–',
+        var on = oppNums(r, m);
+        cols.push({ name: r.name, team: m, tag: i ? 'or' : 'likely', school: lg(l2) + esc(s2), grade: esc(r.gr || '–'), rec: exA(esc(r.rec.replace('-', '–')), u), ftm: on.ftm, bonus: on.bonus, om: on.RO, oh: on.h,
           win: exA(f1(r.win), u), adj: exA(f1(r.adj), u), top3: exA(f1(r.top3), u), h2h: exA((r.h2h > 0 ? '+' : '') + f1(r.h2h), u), score: exA(r.score != null ? r.score.toFixed(3) : '–', u),
           rank: exA(r.rec !== '0-0' && !r.lwOnly ? '#' + r.rank + ' ' + esc(o2.cls) : '–', u), aa: r.aa ? 'Yes' : '–', rw: u, opp: true }); });
       if (!t2.length) cols.push({ name: 'No one listed', tag: s2, school: lg(l2) + esc(s2), empty: true, opp: true }); }); }
@@ -4165,7 +4171,13 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
         return '<a class="row" href="' + m.href + '"><div class="t"><div class="n"><span class="wl ' + m.wl + '">' + m.wl + '</span> ' + esc(m.result || '') + '</div><div class="m">vs ' + esc(m.opp || 'opponent not posted') + (oppGr(m.opp, m.oppTeam) ? ' · ' + esc(oppGr(m.opp, m.oppTeam)) : '') + (m.oppTeam ? ' · ' + esc(m.oppTeam) : '') + ' · ' + esc(m.evName || '') + '</div></div><span class="h2h-chev">&#8250;</span></a>'; }).join('') + '</div>' +
         (c.dm.length > 6 ? '<p class="mu-note"><a href="#' + sHash(c.x) + '">All ' + c.dm.length + ' varsity matches &#8250;</a></p>' : '');
     });
-    h += rkFold('How these numbers work', RKHOW(true, R) + '<br><br><b>Columns:</b> Davie\'s wrestler is the one whose most recent varsity dual was at ' + w + '; "also" marks anyone else from Davie last at that weight. For ' + esc(n) + ', "likely" is the highest ranked listed at ' + w + ' and "or" the others.<br><br><b>Falls, tech, major and bonus %</b> come from this app\'s results for Davie; RankWrestlers doesn\'t publish them for other teams.');
+    cols.forEach(function (c) {   /* the likely opponent's matches from FloWrestling, like Davie's (Neil, 2026-12-14: Drew Lawrence's Southern Slam bouts) */
+      if (!c.opp || c.empty || c.tag !== 'likely' || !c.om || !c.om.length) return;
+      h += '<h2>' + esc(c.name) + '\'s matches</h2><div class="list h2h-m">' + c.om.slice(0, 6).map(function (x) {
+        return '<a class="row" href="' + c.oh + '"><div class="t"><div class="n"><span class="wl ' + x.wl + '">' + x.wl + '</span> ' + esc(RES_FULL[x.type] || x.type || '') + (x.score ? ' · ' + esc(x.score) : '') + '</div><div class="m">vs ' + esc(x.opp || 'opponent not posted') + (x.team ? ' · ' + esc(teamNm(x.team)) : '') + ' · ' + esc(x.ev.name || '') + '</div></div><span class="h2h-chev">&#8250;</span></a>';
+      }).join('') + '</div>' + (c.om.length > 6 ? '<p class="mu-note"><a href="' + c.oh + '">All ' + c.om.length + ' matches on his page &#8250;</a></p>' : '');
+    });
+    h += rkFold('How these numbers work', RKHOW(true, R) + '<br><br><b>Columns:</b> Davie\'s wrestler is the one whose most recent varsity dual was at ' + w + '; "also" marks anyone else from Davie last at that weight. For ' + esc(n) + ', "likely" is the highest ranked listed at ' + w + ' and "or" the others.<br><br><b>Falls, tech, major and bonus %</b> come from this app\'s results for Davie and from each opponent\'s matches on FloWrestling (his profile and the brackets the app has read); RankWrestlers doesn\'t publish them for other teams.');
     var src = [];
     cols.forEach(function (c) { if (c.rw) src.push('<a href="' + c.rw + '" target="_blank" rel="noopener">RankWrestlers &#8599;</a> (' + esc(c.name) + ')'); });
     cols.forEach(function (c) { if (c.x && c.x.profile) src.push('<a href="' + esc(c.x.profile) + '" target="_blank" rel="noopener">FloWrestling &#8599;</a> (' + esc(c.name) + ')'); });
@@ -4268,6 +4280,15 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
       (e.duals || []).forEach(function (d) { (d.bouts || []).forEach(function (b) { if (rkKey(b.name) === rkKey(o.name) && b.opp) rows.push([b.win ? 'W' : 'L', b.opp, b.oppTeam || d.opp || '', b.type || '', b.res || '', d.round ? d.round + (d.opp ? ' · vs ' + d.opp : '') : 'vs ' + (d.opp || ''), +b.wt || '']); }); });
       if (rows.length) out.push({ name: e.name, date: e.date || '', rows: rows, fromFlo: true }); });
     return out;
+  }
+  /* an opponent's falls · tech · majors and bonus % from his FloWrestling matches (profile + filed brackets + read events), the same
+     list his own page counts (Neil, 2026-12-14: the comparison showed "–" for Drew Lawrence though his Southern Slam bouts were read) */
+  function oppNums(r, team) {
+    var o = { name: r.name, team: team, r: r, fp: floPerson(r.name, team) }, I; try { I = oppIntel(o); } catch (e) { return { ftm: '–', bonus: '–', RO: [], h: '' }; }
+    var h = '#' + oppHash(team, r.name), c = function (t) { return I.W.filter(function (x) { return x.type === t; }).length; };
+    if (!I.RO.length) return { ftm: '–', bonus: '–', RO: [], h: h };
+    var a = function (v) { return '<a class="h2v" href="' + h + '">' + v + '</a>'; };
+    return { ftm: a(c('F') + ' · ' + c('TF') + ' · ' + c('MD')), bonus: a(I.W.length ? Math.round(100 * I.bonus / I.W.length) + '%' : '–'), RO: I.RO, h: h };
   }
   function oppIntel(o) {
     var r = o.r, fp = o.fp, EVS = ((fp && fp.events) || []).slice(), RO = [];
