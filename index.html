@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="fbkey" content="e1fb754566"><meta name="build" content="20261226123205"><meta name="code" content="a105e05334ed"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="img/home-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="DC Wrestling"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0d0c0b"><meta name="fbkey" content="e1fb754566"><meta name="build" content="20261226123322"><meta name="code" content="b2d9c49e02a8"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Davie Wrestling</title>
 <script>/* Display setting: dark (default), light, or auto (match system). Saved on this device only. */
 (function(){var t="dark";try{t=localStorage.getItem("davieTheme")||"dark";}catch(e){}var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -839,6 +839,8 @@ html.draft .whead > .gsw.lsw { margin-top: 6px !important; }
 html.draft .whead .thead .t:has(> .lsw) { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 8px; align-items: center; } html.draft .whead .thead .t:has(> .lsw) > * { grid-column: 1 / -1; } html.draft .whead .thead .t:has(> .lsw) > h1 { grid-column: 1; } html.draft .whead .thead .t > .gsw.lsw { grid-column: 2 !important; margin: -6px 0 !important; }   /* takes no extra height: the header is the same size on every tab (Neil, 2026-12-05: "There is a resize that happens in this header when you go Overview and wrestler") */
 html.draft .whead .thead .t:has(> .lsw) > h1 { font-size: 22px !important; }   /* same size as the other tabs (was 20 px and wrapping) */
 html.draft .whead .thead .t:has(> .lsw) > .lede, html.draft .whead .thead .t:has(> .lsw) > .meta { white-space: normal; }
+.star.fsv { border: 0; background: transparent; width: 40px; height: 32px; font-size: 22px; justify-self: end; } .star.fsv.on { color: var(--accent); background: transparent; }   /* the same star as the Roster, no word (Neil, 2026-12-26) */
+html.draft .whead .thead .t:has(> .fsv) > .lede { grid-column: 1 !important; } html.draft .whead .thead .t > .fsv { grid-column: 2 !important; margin-top: 6px; }
 /* DRAFT tighter lists to match the 45 px wrestler row (Neil, 2026-11-27 audit): single-line rows ~48 px, cards trimmed modestly */
 html.draft .resrow { padding: 6px 14px; } html.draft .resrow .rl { width: 32px; height: 32px; }
 html.draft .list > .row.in { padding-top: 6px; padding-bottom: 6px; } html.draft .list > .row.mxrow { padding-top: 7px; padding-bottom: 7px; }
@@ -1544,6 +1546,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   function loadFavs() { try { var v = JSON.parse(localStorage.getItem(FKEY) || '[]'); return Array.isArray(v) ? v.map(function (k) { return SLUGMOVE[k] || k; }) : []; } catch (e) { return []; } }
   var FAVS = loadFavs();
   function isFav(x) { return FAVS.indexOf(slug(x.name)) >= 0; }
+  function saveBtn(x) { var on = isFav(x); return '<button type="button" class="star fsv' + (on ? ' on' : '') + '" data-fav="' + slug(x.name) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Add ') + esc(x.name) + (on ? ' from' : ' to') + ' My Wrestlers">' + (on ? '&#9733;' : '&#9734;') + '</button>'; }   /* on his season page (Neil, 2026-12-25) */
   function toggleFav(s) {
     var i = FAVS.indexOf(s); if (i >= 0) FAVS.splice(i, 1); else FAVS.push(s);
     try { localStorage.setItem(FKEY, JSON.stringify(FAVS)); } catch (e) {}
@@ -1807,13 +1810,13 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     if (m) return boutCard(t, x, m.b);
     return card({ weight: x.weight, level: x.level, name: x.name, l2: '<span class="cst">' + (x.out ? 'Not in today\'s brackets' : 'Waiting on the bracket') + '</span>', l3: '', right: { k: '', big: '–', med: '' } });
   }
-  /* Roster row: the only place with a favorites star. */
-  function rosterRow(href, weight, level, name, favObj, season) {
+  /* Roster row, with the favorites star (the same star is on the wrestler's season page, 2026-12-26). */
+  function rosterRow(href, weight, level, name, favObj, season, add) {   /* add: the Add a Wrestler screen, where the whole row saves him (Neil, 2026-12-25) */
     if (season) {   /* Davie Roster: grade by the name, then season record and RankWrestlers rank with class (Neil, 2026-12-17: "Put class next to name in smaller gray text. rank needs to include 7A and their record") */
       var R = D.rankings, k = rkKey(name), r = R && R.wrestlers && (R.wrestlers[favObj.gender] || []).filter(function (y) { return rkKey(y.name) === k && y.rec !== '0-0'; })[0], st = XV(favObj).s;
       var bits = []; if (st.w + st.l) bits.push(recTxt(st)); if (r) bits.push('<b>#' + r.rank + ' ' + esc((R.team && R.team['class']) || '') + '</b>');
-      return '<div class="rr rrs"><a class="rra" href="' + href + '">' + wtBadge(weight, level) + avatar(name) + '<span class="rrt"><span class="rrn"><span class="cnm">' + esc(name) + '</span>' + (grOf(favObj) ? '<span class="cgr">' + grOf(favObj) + '</span>' : '') + '</span>' +
-        (bits.length ? '<span class="rrk">' + bits.join(' · ') + '</span>' : '') + '</span></a>' + starBtn(favObj) + '</div>';
+      return '<div class="rr rrs"><a class="rra" href="' + (add ? '#mywrestlers" data-favadd="' + slug(name) : href) + '">' + wtBadge(weight, level) + avatar(name) + '<span class="rrt"><span class="rrn"><span class="cnm">' + esc(name) + '</span>' + (grOf(favObj) ? '<span class="cgr">' + grOf(favObj) + '</span>' : '') + '</span>' +
+        (bits.length ? '<span class="rrk">' + bits.join(' · ') + '</span>' : '') + '</span>' + (add ? '<span class="star' + (isFav(favObj) ? ' on' : '') + '" style="display:inline-flex">' + (isFav(favObj) ? '&#9733;' : '&#9734;') + '</span></a>' : '</a>' + starBtn(favObj)) + '</div>';
     }
     return '<div class="rr"><a class="rra" href="' + href + '">' + wtBadge(weight, level) + avatar(name) + '<span class="cnm">' + esc(name) + '</span>' + (favObj && favObj.gender && grOf(favObj) ? '<span class="cgr">' + grOf(favObj) + '</span>' : '') + '</a>' + starBtn(favObj) + '</div>';
   }
@@ -2046,7 +2049,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
   try { var ro = new ResizeObserver(function () { fitHome(); setBnh(); }); ro.observe(document.getElementById('bnav')); if (document.querySelector('.bar')) ro.observe(document.querySelector('.bar')); } catch (e) {}   /* the phone's insets can arrive after the first layout */
   /* My Wrestlers (Neil, 2026-11-22): its own page from Home; the starred wrestlers, then a way to add one */
   function myWrestlersView() {
-    return (true ? sHead('My Wrestlers', 1, 1) : '<h1>My Wrestlers</h1>' + gSwitch(true)) + '<div style="margin-top:12px">' + (seasonFavs() || '<p class="lede" style="margin:4px 2px 10px">Star wrestlers on the Roster to follow them here and at the top of Home: next bout and mat on event days, results as they come in, and the season.</p>') + '</div><a class="addw" href="#roster">&#9734; Add a wrestler</a>';
+    return (true ? sHead('My Wrestlers', 1, 1) : '<h1>My Wrestlers</h1>' + gSwitch(true)) + '<div style="margin-top:12px">' + (seasonFavs() || '<p class="lede" style="margin:4px 2px 10px">No wrestlers saved</p>') + '</div><a class="addw" href="#roster-add">&#9734; Add a wrestler</a>';
   }
   /* Opponent Matchups (Neil, 2026-11-22): the next event's schools, then every later scheduled opponent with its date and class.
      Same matchup pages as the event cards; projected until each dual is wrestled. Boys only (RankWrestlers rosters). */
@@ -2180,9 +2183,9 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     h += L.length ? L.map(tCard).join('') : '<p class="note">No ' + GN[G].toLowerCase() + '\' tournaments yet this season.</p>';
     return h + '<p class="foot">Each tournament has live bout numbers, mats, results and team scores while it runs.</p>';
   }
-  function roster() {
+  function roster(add) {
     var h = '<h1>Davie Roster</h1>' + gSwitch(true) + siteNav('roster') ;
-    h = '<div class="schead"><h1>Davie Roster</h1>' + gSwitch() + '<div class="fbar lvrow">' + lvSwitch() + '</div>' + siteNav('roster') + '</div>';   /* DRAFT fixed header, breaking just below the filters (Neil, 2026-11-27) */
+    h = '<div class="schead"><h1>' + (add ? 'Add a Wrestler' : 'Davie Roster') + '</h1>' + gSwitch() + '<div class="fbar lvrow">' + lvSwitch() + '</div>' + siteNav('roster') + '</div>';   /* DRAFT fixed header, breaking just below the filters (Neil, 2026-11-27) */
     var L = WR();
     if (!L.length) return h + '<p class="note">No ' + (LV === 'all' ? '' : LVN[LV] + ' ') + GN[G].toLowerCase() + '\' matches recorded yet.</p>';
     h += '<div class="rcols">';
@@ -2193,10 +2196,11 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
       if (!M.length) return;
       h += '<div class="rcol"><h2>' + lv[1] + ' · ' + M.length + '</h2><div class="list">' + M.map(function (x) {
         var xv = XV(x);
-        return rosterRow('#' + sHash(x), xv.latest, xv.lvl, x.name, x, true);   /* latest weight; all weights are on the wrestler's page */
+        return rosterRow('#' + sHash(x), xv.latest, xv.lvl, x.name, x, true, add);   /* latest weight; all weights are on the wrestler's page */
       }).join('') + '</div></div>';
     });
     h += '</div>';
+    if (add) return h;
     return h + '<p class="foot">Records count every varsity and JV match this season: dual meets and tournaments. Bonus % = falls, tech falls and major decisions as a share of wins.</p>';
   }
   function schedRow(s) {
@@ -2417,7 +2421,7 @@ a, a *, a:hover, a:hover *, button.lnk, .srow .u, .go2, .go2 *, .brsvg a text, .
     var ph = photoOf(x.name);
     var h = (ph ? '<figure class="wphoto"><img src="' + esc(ph.file) + '" alt="' + esc(x.name) + '" style="object-position:' + (ph.pos || [50, 15])[0] + '% 0%">' + (ph.credit ? '<figcaption>Photo: ' + esc(ph.credit) + '</figcaption>' : '') + '</figure>' : '') +
       '<div class="thead"><span class="wt" style="font-size:22px;padding:6px 10px">' + esc(xv.weights.join('/')) + '</span><div class="t"><h1 style="margin:0">' + wrProfLink(x) + '</h1>' +
-      '<div class="lede" style="margin:2px 0 0">' + LVL[xv.lvl] + ' · ' + GN[x.gender] + (grOf(x) ? ' · ' + grOf(x) : '') + ' · ' + esc(D.season) + ' season ' + recTxt(s) + (LV === 'all' ? '' : ' (' + LVN[LV] + ' only)') + '</div></div>' + (true ? lvSwitch() + '</div>' : '</div>' + lvSwitch());
+      '<div class="lede" style="margin:2px 0 0">' + LVL[xv.lvl] + ' · ' + GN[x.gender] + (grOf(x) ? ' · ' + grOf(x) : '') + ' · ' + esc(D.season) + ' season ' + recTxt(s) + (LV === 'all' ? '' : ' (' + LVN[LV] + ' only)') + '</div>' + saveBtn(x) + '</div>' + (true ? lvSwitch() + '</div>' : '</div>' + lvSwitch());
     if (!xv.M.length) return h + '<p class="note">' + (LV === 'all' ? 'No matches yet this season.' : 'No ' + LVN[LV] + ' matches yet this season. Switch to All to see every match.') + '</p>'   /* under All, no "Switch to All" (2026-11-23) */ + (x.profile ? '<div class="links" style="margin-top:14px">' + ext(x.profile, 'FloWrestling profile') + '</div>' : '');
     /* Stat boxes, Duals/Tournaments and placings open just those matches (Neil, 2026-11-21) */
     var oh = function (k) { return '#' + sHash(x) + '-only-' + k; };
@@ -3470,6 +3474,7 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
     if (id.indexOf('save-') === 0) return ['save', 'save choices'];
     if (id === 'roster' || id === 'schedule' || id === 'results' || id === 'tournaments' || id.indexOf('rankings') === 0) return null;
     var wb = id.match(/^wr-(.+)-(?:at-\d+-(?:v|jv)|only-[a-z]+)$/); if (wb) { var bx = wrBySlug(wb[1]); return bx ? [sHash(bx), bx.name] : ['roster', 'roster']; }
+    if (id === 'roster-add') return ['mywrestlers', 'My Wrestlers'];
     if (id.indexOf('wr-') === 0) return ['roster', 'roster'];
     if (id.indexOf('lineup-') === 0) return ['schedule', 'schedule'];
     if (id.indexOf('opp-') === 0) return id.indexOf('---') > 0 ? [id.split('---')[0], 'profile'] : ['matchups', 'matchups'];
@@ -3647,7 +3652,7 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
   function render() {
     if ((location.hash || '#home') !== FAVID) { FAVID = location.hash || '#home'; document.documentElement.classList.remove('favon'); }   /* Favored turns off whenever you leave the screen (Neil, 2026-11-29: "Users have to turn it on every time they come into that screen") */
     var id = (location.hash || '#home').slice(1), html = id.indexOf('stats-') === 0 ? statsView(id.slice(6)) : id === 'share' ? shareView() : id === 'display' ? displayView() : id === 'sources' ? sourcesView() : id === 'updates' ? updatesView() : id === 'since' ? sinceView() : id === 'iphone-app' ? appView() : (id === 'admin' || id.indexOf('admin-') === 0) && D.adminEnc ? adminView(id) : id === 'save' ? saveView('') : id.indexOf('save-') === 0 ? saveView(id.slice(5)) :
-      id === 'roster' ? roster() : id === 'schedule' || id === 'schedule-next' ? schedule() : id === 'mywrestlers' ? myWrestlersView() : id === 'matchups' ? matchupsView() : id === 'rankings' ? rankView('t') : id === 'rankings-wrestlers' ? rankView('w') : /^rankings-top(1|5|10)$/.test(id) ? rankView('w', +id.slice(12)) : id === 'results' || id === 'tournaments' ? results() : null;   /* old #tournaments links open Results */
+      id === 'roster' ? roster() : id === 'roster-add' ? roster(true) : id === 'schedule' || id === 'schedule-next' ? schedule() : id === 'mywrestlers' ? myWrestlersView() : id === 'matchups' ? matchupsView() : id === 'rankings' ? rankView('t') : id === 'rankings-wrestlers' ? rankView('w') : /^rankings-top(1|5|10)$/.test(id) ? rankView('w', +id.slice(12)) : id === 'results' || id === 'tournaments' ? results() : null;   /* old #tournaments links open Results */
     if (id.indexOf('lineup-') === 0) { if (G !== 'boys') setG('boys'); html = lineupView(id); }
     if (id.indexOf('h2h-') === 0) { if (G !== 'boys') setG('boys'); html = h2hView(id); }
     if (id.indexOf('opp-') === 0) html = oppView(id);   /* keeps the side you're on: girls' opponents open from girls' pages (2026-12-16) */   /* opponent page (published 2026-11-24) */   /* two-wrestler comparison (2026-11-21) */   /* Potential lineup (2026-11-18) */
@@ -3684,7 +3689,7 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
     { var tb = document.getElementById('topback'); if (tb) { tb.hidden = !bk; if (bk) tb.setAttribute('href', '#' + bk[0]); var hb0 = document.querySelector('header.bar'); if (hb0) hb0.classList.toggle('hasback', !!bk); } bk = null; }   /* DRAFT: Back lives in the top bar, never in the page */
     /* Computer layout (2026-11-16): pages with side-by-side content use the wide column; the rest read in a narrower centered column */
     SC.classList.toggle('brpage', D.tournaments.some(function (t) { return id.indexOf(t.id + '-br') === 0 && /^(-|$)/.test(id.slice((t.id + '-br').length)); }));   /* 2026-11-25 */
-    var wide = id === 'roster' || id === 'admin-people' || /^admin-x-\d+-matrix$/.test(id) || id === 'schedule' || id === 'schedule-next' || id === 'results' || id.indexOf('stats-') === 0 || id.indexOf('wr-') === 0 || D.tournaments.some(function (t) { return id === t.id || id === t.id + '-wrestlers' || id.indexOf(t.id + '-br') === 0; });
+    var wide = id === 'roster' || id === 'roster-add' || id === 'admin-people' || /^admin-x-\d+-matrix$/.test(id) || id === 'schedule' || id === 'schedule-next' || id === 'results' || id.indexOf('stats-') === 0 || id.indexOf('wr-') === 0 || D.tournaments.some(function (t) { return id === t.id || id === t.id + '-wrestlers' || id.indexOf(t.id + '-br') === 0; });
     if (!KEEP) setTimeout(function () { var ht = app.querySelector('.h2h-t'), pc = ht && ht.querySelector('thead th.dprim'), lb = ht && ht.querySelector('thead th'); if (pc && lb) ht.scrollLeft = pc.offsetLeft - lb.offsetWidth; }, 0);   /* comparison opens on Davie | likely */
     if (false && D.draft && html && bk && /^\s*(<a class="back"[^>]*>[^<]*<\/a>\s*)?(<figure[\s\S]*?<\/figure>\s*)?<div class="thead">/.test(html)) {   /* DRAFT: a page that opens with a header row (wrestler, tournament) gets Back inside that row, not on a row of its own */
       html = html.replace('<div class="thead">', '<div class="thead"><a class="backbtn inrow" href="#' + bk[0] + '" data-hback aria-label="Back"><svg class="bkic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span class="bkt">&#8249; Back</span></a>'); bk = null;
@@ -5170,7 +5175,7 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
     return null;
   }
   var ADMFIX = { home: 'Home', results: 'Results', schedule: 'Schedule', 'schedule-next': 'Next up', roster: 'Roster', rankings: 'Rankings', 'rankings-wrestlers': 'Wrestler rankings',
-    mywrestlers: 'My wrestlers', admin: 'Admin', matchups: 'Matchups', share: 'Share', display: 'Display', sources: 'Sources', updates: 'Updates', 'iphone-app': 'Getting the iPhone app', save: 'Save to phone' };
+    mywrestlers: 'My wrestlers', 'roster-add': 'Add a wrestler', admin: 'Admin', matchups: 'Matchups', share: 'Share', display: 'Display', sources: 'Sources', updates: 'Updates', 'iphone-app': 'Getting the iPhone app', save: 'Save to phone' };
   function admTour(p) { for (var i = 0; i < D.tournaments.length; i++) { var t = D.tournaments[i]; if (p === t.id || p.indexOf(t.id + '-') === 0) return t; } return null; }
   function admLabel(p) {   /* a readable name for a counted screen */
     if (ADMFIX[p]) return ADMFIX[p];
@@ -5573,6 +5578,9 @@ return brUpCard(t, o, bsel && String(o.b.mn).replace(/\D/g, '') === bsel);
       location.href = 'mailto:' + D.photoEmail + '?subject=' + encodeURIComponent('Davie Wrestling photo: ' + nm) + '&body=' + encodeURIComponent('Please attach one photo of ' + nm + '. Only send photos you took or have permission to share. Parents/guardians: by sending, you OK it appearing in the Davie Wrestling app.');
       return;
     }
+    var fa = e.target.closest('[data-favadd]');
+    if (fa) { e.preventDefault(); var fas = fa.getAttribute('data-favadd'); if (FAVS.indexOf(fas) < 0) toggleFav(fas);   /* saved, then back to My Wrestlers; a wrestler already saved stays saved */
+      if (NAVN > 0) { NAVN = Math.max(0, NAVN - 2); history.back(); } else { SKIPNAV = true; location.replace('#mywrestlers'); } return; }
     var f = e.target.closest('[data-fav]');
     if (f) { e.preventDefault(); toggleFav(f.getAttribute('data-fav')); var y = SC.scrollTop; render(); SC.scrollTop = y; return; }
     var sc = e.target.closest('[data-scroll]'); if (sc) { var st = document.querySelector(sc.getAttribute('data-scroll')); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
